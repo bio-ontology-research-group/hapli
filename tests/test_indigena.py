@@ -210,3 +210,254 @@ def test_score_genes_metadata_round_trips():
     assert "n_query_pheno_in_ontology" in result.metadata
     # Training-config block should round-trip whatever extract_for_hapli.py wrote
     assert "method" in result.metadata.get("model", {})
+
+
+# ─────────────────────────────────────────────────────────────────────────
+# Layer 3: late-fusion (Model H + Model M via HCOP) — pure logic + live
+# ─────────────────────────────────────────────────────────────────────────
+
+
+def test_load_hcop_parses_tsv(tmp_path):
+    """HCOP loader: 4-col TSV → {human_uri: [(mouse_uri, conf), ...]}."""
+    from hapli.external.indigena import load_hcop, load_model  # noqa
+    p = tmp_path / "hcop.tsv"
+    p.write_text(
+        "human_ncbi\thuman_symbol\tmgi_id\tmouse_symbol\n"
+        "672\tBRCA1\tMGI:104537\tBrca1\n"
+        "7157\tTP53\tMGI:98834\tTrp53\n"
+        # Multi-row mapping: human gene with two mouse paralogs
+        "5925\tRB1\tMGI:97874\tRb1\n"
+        "5925\tRB1\tMGI:99072\tRbl1\n"
+    )
+    # Bypass lru_cache — pass a fresh path
+    load_hcop.cache_clear()
+    mapping = load_hcop(p)
+    assert mapping["http://mowl.borg/NCBIGene_672"] == [("http://mowl.borg/MGI_104537", 1.0)]
+    assert len(mapping["http://mowl.borg/NCBIGene_5925"]) == 2
+    assert ("http://mowl.borg/MGI_97874", 1.0) in mapping["http://mowl.borg/NCBIGene_5925"]
+    assert ("http://mowl.borg/MGI_99072", 1.0) in mapping["http://mowl.borg/NCBIGene_5925"]
+
+
+def test_load_hcop_missing_file_raises(tmp_path):
+    from hapli.external.indigena import load_hcop, IndigenaNotAvailable
+    load_hcop.cache_clear()
+    with pytest.raises(IndigenaNotAvailable, match="HCOP table missing"):
+        load_hcop(tmp_path / "nope.tsv")
+
+
+def test_load_hcop_skips_blank_columns(tmp_path):
+    """Rows with blank human_ncbi or mgi_id must be silently skipped."""
+    from hapli.external.indigena import load_hcop
+    p = tmp_path / "hcop.tsv"
+    p.write_text(
+        "human_ncbi\thuman_symbol\tmgi_id\tmouse_symbol\n"
+        "672\tBRCA1\tMGI:104537\tBrca1\n"
+        "\tBLANK\tMGI:99999\tBlank\n"
+        "999\tNoMouse\t\tnone\n"
+    )
+    load_hcop.cache_clear()
+    mapping = load_hcop(p)
+    assert "http://mowl.borg/NCBIGene_672" in mapping
+    # Both pathological rows should be dropped
+    assert len(mapping) == 1
+
+
+def test_fused_score_alpha_beta_combine_correctly(monkeypatch):
+    """Math: fused = α·sh + β·max_i(conf · sm_i). With α=0.7, β=0.3,
+    sh=0.6, sm=0.8 → 0.7*0.6 + 0.3*0.8 = 0.66."""
+    pytest.importorskip("torch")
+    from hapli.external import indigena as ind
+
+    # Stub the per-model scorer so we control sh and sm
+    from hapli.external.indigena import IndigenaScore, IndigenaResult
+
+    def fake_score_genes(phenotypes, *, model_dir, candidate_genes=None,
+                         aggregator="BMA", logger=None):
+        if "human" in str(model_dir):
+            return IndigenaResult(
+                query_phenotypes=phenotypes, aggregator=aggregator,
+                scores=[IndigenaScore("http://mowl.borg/NCBIGene_672", 0.6, 1)],
+            )
+        return IndigenaResult(
+            query_phenotypes=phenotypes, aggregator=aggregator,
+            scores=[IndigenaScore("http://mowl.borg/MGI_104537", 0.8, 1)],
+        )
+
+    # Stub model loaders so we don't need real bundles
+    from hapli.external.indigena import _IndigenaModel
+    fake_model_h = _IndigenaModel(
+        entity_embeddings=None, entity_to_id={},
+        gene2pheno={"http://mowl.borg/NCBIGene_672": ["HP_X"]},
+        disease2pheno={}, metadata={},
+    )
+    fake_model_m = _IndigenaModel(
+        entity_embeddings=None, entity_to_id={},
+        gene2pheno={"http://mowl.borg/MGI_104537": ["MP_X"]},
+        disease2pheno={}, metadata={},
+    )
+
+    def fake_load_model(path):
+        return fake_model_h if "human" in str(path) else fake_model_m
+
+    fake_hcop = {"http://mowl.borg/NCBIGene_672": [("http://mowl.borg/MGI_104537", 1.0)]}
+
+    monkeypatch.setattr(ind, "load_model", fake_load_model)
+    monkeypatch.setattr(ind, "load_hcop", lambda p: fake_hcop)
+    monkeypatch.setattr(ind, "score_genes", fake_score_genes)
+
+    result = ind.score_genes_fused(
+        phenotypes=["HP:0001250"],
+        model_dir_human="/fake/human", model_dir_mouse="/fake/mouse",
+        hcop_path="/fake/hcop.tsv",
+        alpha=0.7, beta=0.3,
+    )
+    assert len(result.scores) == 1
+    s = result.scores[0]
+    assert s.human_gene == "http://mowl.borg/NCBIGene_672"
+    assert s.score_human == pytest.approx(0.6)
+    assert s.score_mouse_via_ortholog == pytest.approx(0.8)
+    assert s.score_fused == pytest.approx(0.7 * 0.6 + 0.3 * 0.8)
+    assert s.best_ortholog == "http://mowl.borg/MGI_104537"
+    assert s.rank == 1
+
+
+def test_fused_score_no_ortholog_falls_back_to_human(monkeypatch):
+    """A human gene with no mouse ortholog should reduce to α·score_H."""
+    pytest.importorskip("torch")
+    from hapli.external import indigena as ind
+    from hapli.external.indigena import IndigenaScore, IndigenaResult, _IndigenaModel
+
+    def fake_score_genes(phenotypes, *, model_dir, candidate_genes=None,
+                         aggregator="BMA", logger=None):
+        return IndigenaResult(
+            query_phenotypes=phenotypes, aggregator=aggregator,
+            scores=[IndigenaScore("http://mowl.borg/NCBIGene_999", 0.5, 1)],
+        )
+
+    fake_model = _IndigenaModel(
+        entity_embeddings=None, entity_to_id={},
+        gene2pheno={"http://mowl.borg/NCBIGene_999": ["HP_X"]},
+        disease2pheno={}, metadata={},
+    )
+    monkeypatch.setattr(ind, "load_model", lambda p: fake_model)
+    monkeypatch.setattr(ind, "load_hcop", lambda p: {})  # no orthologs at all
+    monkeypatch.setattr(ind, "score_genes", fake_score_genes)
+
+    result = ind.score_genes_fused(
+        phenotypes=["HP:0001250"],
+        model_dir_human="/fake/h", model_dir_mouse="/fake/m",
+        hcop_path="/fake/hcop.tsv",
+        candidate_human_genes=["http://mowl.borg/NCBIGene_999"],
+        alpha=0.5, beta=0.5,
+    )
+    s = result.scores[0]
+    assert s.score_human == pytest.approx(0.5)
+    assert s.score_mouse_via_ortholog == 0.0
+    assert s.best_ortholog is None
+    assert s.score_fused == pytest.approx(0.5 * 0.5)  # only the human term
+
+
+def test_fused_score_picks_max_over_paralogs(monkeypatch):
+    """When a human gene has multiple mouse orthologs, take max(conf · sm)."""
+    pytest.importorskip("torch")
+    from hapli.external import indigena as ind
+    from hapli.external.indigena import IndigenaScore, IndigenaResult, _IndigenaModel
+
+    def fake_score_genes(phenotypes, *, model_dir, candidate_genes=None,
+                         aggregator="BMA", logger=None):
+        if "human" in str(model_dir):
+            return IndigenaResult(
+                query_phenotypes=phenotypes, aggregator=aggregator,
+                scores=[IndigenaScore("http://mowl.borg/NCBIGene_5925", 0.4, 1)],
+            )
+        # Two orthologs with different scores; max should win
+        return IndigenaResult(
+            query_phenotypes=phenotypes, aggregator=aggregator,
+            scores=[
+                IndigenaScore("http://mowl.borg/MGI_97874", 0.9, 1),  # winner
+                IndigenaScore("http://mowl.borg/MGI_99072", 0.3, 2),
+            ],
+        )
+
+    monkeypatch.setattr(ind, "load_model", lambda p: _IndigenaModel(
+        entity_embeddings=None, entity_to_id={},
+        gene2pheno={"http://mowl.borg/NCBIGene_5925": ["HP_X"],
+                    "http://mowl.borg/MGI_97874": ["MP_X"],
+                    "http://mowl.borg/MGI_99072": ["MP_Y"]},
+        disease2pheno={}, metadata={},
+    ))
+    monkeypatch.setattr(ind, "load_hcop", lambda p: {
+        "http://mowl.borg/NCBIGene_5925": [
+            ("http://mowl.borg/MGI_97874", 1.0),
+            ("http://mowl.borg/MGI_99072", 1.0),
+        ]
+    })
+    monkeypatch.setattr(ind, "score_genes", fake_score_genes)
+
+    result = ind.score_genes_fused(
+        phenotypes=["HP:0001250"],
+        model_dir_human="/fake/human", model_dir_mouse="/fake/mouse",
+        hcop_path="/fake/hcop.tsv",
+        alpha=0.5, beta=0.5,
+    )
+    s = result.scores[0]
+    assert s.best_ortholog == "http://mowl.borg/MGI_97874"
+    assert s.score_mouse_via_ortholog == pytest.approx(0.9)
+    assert s.score_fused == pytest.approx(0.5 * 0.4 + 0.5 * 0.9)
+
+
+def test_fused_metadata_counts_evidence_sources(monkeypatch):
+    """Metadata reports how many of the candidate genes had each evidence type."""
+    pytest.importorskip("torch")
+    from hapli.external import indigena as ind
+    from hapli.external.indigena import IndigenaScore, IndigenaResult, _IndigenaModel
+
+    # gene 1: both. gene 2: human only. gene 3: mouse only.
+    def fake_score_genes(phenotypes, *, model_dir, candidate_genes=None,
+                         aggregator="BMA", logger=None):
+        if "human" in str(model_dir):
+            return IndigenaResult(
+                query_phenotypes=phenotypes, aggregator=aggregator,
+                scores=[
+                    IndigenaScore("http://mowl.borg/NCBIGene_1", 0.5, 1),
+                    IndigenaScore("http://mowl.borg/NCBIGene_2", 0.4, 2),
+                ],
+            )
+        return IndigenaResult(
+            query_phenotypes=phenotypes, aggregator=aggregator,
+            scores=[
+                IndigenaScore("http://mowl.borg/MGI_1001", 0.8, 1),
+                IndigenaScore("http://mowl.borg/MGI_3001", 0.3, 2),
+            ],
+        )
+
+    fake_h = _IndigenaModel(
+        entity_embeddings=None, entity_to_id={},
+        gene2pheno={"http://mowl.borg/NCBIGene_1": ["HP"],
+                    "http://mowl.borg/NCBIGene_2": ["HP"]},
+        disease2pheno={}, metadata={},
+    )
+    fake_m = _IndigenaModel(
+        entity_embeddings=None, entity_to_id={},
+        gene2pheno={"http://mowl.borg/MGI_1001": ["MP"],
+                    "http://mowl.borg/MGI_3001": ["MP"]},
+        disease2pheno={}, metadata={},
+    )
+    monkeypatch.setattr(ind, "load_model", lambda p: fake_h if "human" in str(p) else fake_m)
+    monkeypatch.setattr(ind, "load_hcop", lambda p: {
+        "http://mowl.borg/NCBIGene_1": [("http://mowl.borg/MGI_1001", 1.0)],
+        # NCBIGene_2 has no ortholog
+        "http://mowl.borg/NCBIGene_3": [("http://mowl.borg/MGI_3001", 1.0)],
+    })
+    monkeypatch.setattr(ind, "score_genes", fake_score_genes)
+
+    result = ind.score_genes_fused(
+        phenotypes=["HP:X"],
+        model_dir_human="/fake/human", model_dir_mouse="/fake/mouse",
+        hcop_path="/fake/hcop.tsv",
+    )
+    # Candidates: union(H_genes, mouse-ortholog-mappable) = {NCBIGene_1, _2, _3}
+    assert result.metadata["n_candidates"] == 3
+    assert result.metadata["n_with_human_evidence"] == 2  # _1, _2
+    assert result.metadata["n_with_mouse_evidence"] == 2  # _1, _3
+    assert result.metadata["n_with_both"] == 1            # _1 only
