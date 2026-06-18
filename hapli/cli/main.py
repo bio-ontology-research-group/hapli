@@ -199,6 +199,153 @@ def aggregate(
 
 
 @app.command()
+def prioritize(
+    sample: str = typer.Option(..., help="Sample identifier (passthrough into the output rows)."),
+    hpo: str = typer.Option(
+        ..., help="Comma-separated HPO terms (e.g. 'HP:0001250,HP:0001263') or path to a "
+                  "newline-delimited file of HP IDs (prefixed with '@', e.g. '@hpo.txt')."
+    ),
+    analyses: str = typer.Option(
+        ..., help="Glob over hapli analysis JSONs to consume, e.g. "
+                  "'results/HG002_*_analysis.json'."
+    ),
+    phenotype_scorer: str = typer.Option(
+        "resnik", "--phenotype-scorer",
+        help="One of: indigena | resnik | jaccard. Default 'resnik' — no model "
+             "checkpoint required; the Resnik+BMA baseline is fully self-contained."
+    ),
+    indigena_model: Optional[Path] = typer.Option(
+        None, "--indigena-model",
+        help="Path to the INDIGENA artifact bundle (resources/indigena/v1/). "
+             "Required when --phenotype-scorer=indigena."
+    ),
+    hcop: Optional[Path] = typer.Option(
+        None, "--hcop",
+        help="HCOP human↔mouse ortholog TSV. Required when --phenotype-scorer=indigena."
+    ),
+    hpo_obo: Optional[Path] = typer.Option(
+        None, "--hpo-obo",
+        help="HPO obo file. Required when --phenotype-scorer=resnik."
+    ),
+    hpoa: Optional[Path] = typer.Option(
+        None, "--hpoa",
+        help="HPOA phenotype.hpoa file used to compute Information Content. "
+             "Required when --phenotype-scorer=resnik."
+    ),
+    gene2pheno: Optional[Path] = typer.Option(
+        None, "--gene2pheno",
+        help="Gene→[HP term] TSV (HPOA `genes_to_phenotype.txt` or 2-col free-form). "
+             "Required when --phenotype-scorer in {resnik, jaccard}."
+    ),
+    inheritance: str = typer.Option(
+        "any", help="any | dominant | recessive — passed to the inheritance audit flag."
+    ),
+    lof_threshold: float = typer.Option(
+        0.5, help="Per-haplotype score at or below which a hap is counted LoF."
+    ),
+    include_zero: bool = typer.Option(
+        False, "--include-zero",
+        help="Include genes whose combined_score == 0 (e.g. fully intact diploid)."
+    ),
+    top: Optional[int] = typer.Option(None, help="Cap output to top-N ranked rows."),
+    output: Path = typer.Option(..., help="Output TSV path."),
+    verbose: bool = False,
+):
+    """Fuse hapli per-haplotype protein-impact scores with a phenotype-gene score
+    and rank genes for diagnostic prioritization.
+
+    The phenotype scorer is pluggable: ``indigena`` uses a knowledge-graph
+    embedding (requires a trained checkpoint), ``resnik`` uses Resnik+BMA
+    semantic similarity over the HPO DAG (no model required), ``jaccard``
+    is the trivial set-overlap floor.
+    """
+    setup_logging(verbose)
+    from hapli.interpretation.phenotype_match import (
+        load_analyses, load_gene2pheno, load_hpoa_disease_phenotypes, load_hcop,
+        phenotype_scores_from_indigena, phenotype_scores_from_resnik,
+        phenotype_scores_from_jaccard, prioritize as _prioritize, write_priority_tsv,
+    )
+
+    # Parse HPO terms — either comma-separated inline or '@file' redirect
+    if hpo.startswith("@"):
+        hpo_terms = [
+            line.strip() for line in Path(hpo[1:]).read_text().splitlines()
+            if line.strip() and line.strip().startswith("HP:")
+        ]
+    else:
+        hpo_terms = [t.strip() for t in hpo.split(",") if t.strip()]
+    if not hpo_terms:
+        typer.echo("Error: no HPO terms parsed from --hpo.", err=True)
+        raise typer.Exit(code=1)
+
+    sample_analyses = load_analyses(analyses)
+    if not sample_analyses:
+        typer.echo(f"Error: glob {analyses!r} matched no analysis JSONs.", err=True)
+        raise typer.Exit(code=1)
+    candidate_genes = sorted(sample_analyses.keys())
+
+    if phenotype_scorer == "indigena":
+        if indigena_model is None or hcop is None:
+            typer.echo("Error: --indigena-model and --hcop are required for indigena.", err=True)
+            raise typer.Exit(code=1)
+        hcop_map = load_hcop(hcop)
+        pheno_scores = phenotype_scores_from_indigena(
+            hpo_terms=hpo_terms,
+            model_dir=indigena_model,
+            hgnc_to_mgi={g: hcop_map[g] for g in candidate_genes if g in hcop_map},
+            candidate_hgnc_genes=candidate_genes,
+        )
+    elif phenotype_scorer == "resnik":
+        if hpo_obo is None or hpoa is None or gene2pheno is None:
+            typer.echo(
+                "Error: --hpo-obo, --hpoa, and --gene2pheno are required for resnik.",
+                err=True,
+            )
+            raise typer.Exit(code=1)
+        gene_pheno = load_gene2pheno(gene2pheno)
+        diseases = load_hpoa_disease_phenotypes(hpoa)
+        pheno_scores = phenotype_scores_from_resnik(
+            hpo_terms=hpo_terms,
+            hpo_obo=hpo_obo,
+            disease_phenotypes=diseases,
+            gene2pheno=gene_pheno,
+            candidate_genes=candidate_genes,
+        )
+    elif phenotype_scorer == "jaccard":
+        if gene2pheno is None:
+            typer.echo("Error: --gene2pheno is required for jaccard.", err=True)
+            raise typer.Exit(code=1)
+        gene_pheno = load_gene2pheno(gene2pheno)
+        pheno_scores = phenotype_scores_from_jaccard(
+            hpo_terms=hpo_terms,
+            gene2pheno=gene_pheno,
+            candidate_genes=candidate_genes,
+        )
+    else:
+        typer.echo(
+            f"Error: unknown --phenotype-scorer {phenotype_scorer!r} "
+            f"(must be indigena | resnik | jaccard).",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+
+    rows = _prioritize(
+        sample=sample,
+        sample_analyses=sample_analyses,
+        phenotype_scores=pheno_scores,
+        inheritance=inheritance,  # type: ignore[arg-type]
+        lof_threshold=lof_threshold,
+        include_zero=include_zero,
+        top=top,
+    )
+    write_priority_tsv(rows, output)
+    typer.echo(
+        f"Prioritized {len(sample_analyses)} genes for sample {sample!r}; "
+        f"{len(rows)} surfaced (combined_score > 0); top write → {output}"
+    )
+
+
+@app.command()
 def version():
     """Show version."""
     try:
