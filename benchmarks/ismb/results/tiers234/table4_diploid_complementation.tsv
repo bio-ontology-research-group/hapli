@@ -1,0 +1,4 @@
+stratum	n	n_pathogenic	auroc_unphased_burden	auroc_naive_phased_min	auroc_hapli_diploid_v3	false_trans_rescues_on_recessive
+all_diploid_550	550	275	0.506	0.9975	0.9999	0
+clinvar_trans_vs_cis_542	542	271	0.5	1.0	1.0	0
+asl_regime5_homotetramer_8	8	4	0.875	0.875	1.0	0

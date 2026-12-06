@@ -1,0 +1,20 @@
+model	stratum	n	n_rescue	n_synergy	rescue_auroc_residual	rescue_auprc_residual	synergy_auroc_residual	synergy_auprc_residual	spearman_residual_vs_e_exp	spearman_joint_vs_sab	spearman_add_vs_sab
+prosst2048_human_pg_functional	all	94050	41	2246	0.5428	0.0008	0.4982	0.0237	-0.01	0.5504	0.5499
+prosst2048_human_pg_functional	human_only	94050	41	2246	0.5428	0.0008	0.4982	0.0237	-0.01	0.5504	0.5499
+prosst2048_human_pg_functional	non_tsuboyama_functional_all	94050	41	2246	0.5428	0.0008	0.4982	0.0237	-0.01	0.5504	0.5499
+prosst2048_human_pg_functional	non_tsuboyama_functional_human	94050	41	2246	0.5428	0.0008	0.4982	0.0237	-0.01	0.5504	0.5499
+prosst2048_human_pg_functional	long_range_seq_ge15	66597	18	1451	0.4591	0.0004	0.5087	0.0223	-0.0091	0.5763	0.5758
+prosst2048_human_pg_functional	contact_3d_lt8A	8591	9	97	0.37	0.0009	0.4942	0.0105	0.0187	0.4779	0.4765
+prosst2048_human_pg_functional	allosteric_3d_ge8A	85459	32	2149	0.589	0.0009	0.4955	0.0261	-0.0168	0.5567	0.5563
+prosst2048_tsuboyama_heldout_test	all	17920	230	17	0.5312	0.0146	0.714	0.0019	0.2794	0.1638	0.1478
+prosst2048_tsuboyama_heldout_test	long_range_seq_ge15	8629	87	13	0.6462	0.0633	0.7104	0.0026	0.3433	0.0722	0.079
+prosst2048_tsuboyama_heldout_test	contact_3d_lt8A	14006	214	15	0.5035	0.0156	0.7193	0.0021	0.289	0.1613	0.1376
+prosst2048_tsuboyama_heldout_test	allosteric_3d_ge8A	3914	16	2	0.7805	0.1129	0.6285	0.001	0.176	0.1451	0.1557
+prosst2048_tsuboyama_train_seen	all	109835	1365	168	0.6194	0.0523	0.6191	0.0022	0.3317	0.4322	0.4074
+prosst2048_tsuboyama_train_seen	long_range_seq_ge15	48612	601	96	0.6903	0.0777	0.6136	0.0031	0.3258	0.439	0.4123
+prosst2048_tsuboyama_train_seen	contact_3d_lt8A	84682	1210	145	0.6136	0.0569	0.6487	0.0027	0.3666	0.4559	0.4268
+prosst2048_tsuboyama_train_seen	allosteric_3d_ge8A	25153	155	23	0.532	0.0158	0.4858	0.0009	0.1837	0.3503	0.3438
+prosst2048_tsuboyama_val_seen	all	9707	143	0	0.8911	0.2169			0.3754	0.278	0.2422
+prosst2048_tsuboyama_val_seen	long_range_seq_ge15	3570	22	0	0.7396	0.0196			0.3623	0.4695	0.4502
+prosst2048_tsuboyama_val_seen	contact_3d_lt8A	8169	143	0	0.8772	0.2172			0.463	0.2688	0.2272
+prosst2048_tsuboyama_val_seen	allosteric_3d_ge8A	1538	0	0					-0.3112	0.3032	0.3024

@@ -1,0 +1,1234 @@
+{
+  "n_diploid_samples": 12,
+  "n_haplotypes": 24,
+  "total_gene_haplotype_rows": 495110,
+  "merged_parquet_bytes": 26721379,
+  "merged_parquet_sha256": "1aea3f8165c00aa1641886c8b8a97dd53c5417d3f1ee623406263ae831b9fcb6",
+  "copy_type_counts": {
+    "relocated_intact": 4887,
+    "dispersed_dup": 168,
+    "native_intact": 475837,
+    "broken_orf": 5655,
+    "partial_copy": 936,
+    "deleted": 7037,
+    "processed_retrocopy": 590
+  },
+  "copy_type_per_diploid_genome": {
+    "relocated_intact": 407.25,
+    "dispersed_dup": 14.0,
+    "native_intact": 39653.08,
+    "broken_orf": 471.25,
+    "partial_copy": 78.0,
+    "deleted": 586.42,
+    "processed_retrocopy": 49.17
+  },
+  "unique_gene_protein_alleles": 53076,
+  "unique_mutated_proteins": 32588,
+  "cohort_protein_dedup_ratio": 8.97,
+  "frameshift_restored_total": 1334,
+  "frameshift_restored_per_genome": 111.17,
+  "frameshift_restored_unique_genes": 229,
+  "frameshift_restored_top25": [
+    [
+      "FAM90A26",
+      26
+    ],
+    [
+      "CAP1",
+      24
+    ],
+    [
+      "CACNA1D",
+      24
+    ],
+    [
+      "GALNT7",
+      24
+    ],
+    [
+      "ACSL1",
+      24
+    ],
+    [
+      "GNAO1",
+      24
+    ],
+    [
+      "CYP4F3",
+      24
+    ],
+    [
+      "SON",
+      22
+    ],
+    [
+      "USP17L8",
+      21
+    ],
+    [
+      "CCNYL1B",
+      21
+    ],
+    [
+      "HLA-DRB1",
+      21
+    ],
+    [
+      "HLA-DQB1",
+      21
+    ],
+    [
+      "NUDT10",
+      21
+    ],
+    [
+      "NUDT11",
+      21
+    ],
+    [
+      "CTRB1",
+      20
+    ],
+    [
+      "HLA-B",
+      20
+    ],
+    [
+      "GSTM1",
+      19
+    ],
+    [
+      "IGHV3-11",
+      19
+    ],
+    [
+      "KRTAP9-6",
+      19
+    ],
+    [
+      "PGAM4",
+      19
+    ],
+    [
+      "IGHV5-10-1",
+      18
+    ],
+    [
+      "LILRB3",
+      18
+    ],
+    [
+      "TPSB2",
+      18
+    ],
+    [
+      "U2AF1",
+      17
+    ],
+    [
+      "NLGN4Y",
+      17
+    ]
+  ],
+  "two_exon_to_one_exon_audit": {
+    "relocated_intact": 75,
+    "broken_orf": 41,
+    "partial_copy": 51,
+    "native_intact": 100,
+    "dispersed_dup": 1
+  },
+  "relocated_intact_stratification": {
+    "unique_autosomal_multi_exon": {
+      "calls": 3402,
+      "pct_of_relocated": 69.61,
+      "unique_genes": 1981
+    },
+    "segdup_subtelomeric_or_multicopy_family": {
+      "calls": 988,
+      "pct_of_relocated": 20.22,
+      "unique_genes": 390
+    },
+    "chrY_or_sex_linked": {
+      "calls": 255,
+      "pct_of_relocated": 5.22,
+      "unique_genes": 15
+    },
+    "mitochondrial_or_numt": {
+      "calls": 145,
+      "pct_of_relocated": 2.97,
+      "unique_genes": 13
+    },
+    "two_exon_intron_loss_candidate": {
+      "calls": 53,
+      "pct_of_relocated": 1.08,
+      "unique_genes": 4
+    },
+    "chr8p23_polymorphic_inversion_defensin": {
+      "calls": 44,
+      "pct_of_relocated": 0.9,
+      "unique_genes": 17
+    }
+  },
+  "unique_autosomal_multi_exon_relocated_top25": [
+    [
+      "SPATA31A5",
+      37
+    ],
+    [
+      "SPATA31A7",
+      28
+    ],
+    [
+      "ZNG1E",
+      23
+    ],
+    [
+      "PPIAL4A",
+      23
+    ],
+    [
+      "ZNG1C",
+      18
+    ],
+    [
+      "H3-7",
+      18
+    ],
+    [
+      "SPATA31A6",
+      9
+    ],
+    [
+      "NLGN4X",
+      7
+    ],
+    [
+      "AMELX",
+      7
+    ],
+    [
+      "ZRSR2",
+      7
+    ],
+    [
+      "AP1S2",
+      7
+    ],
+    [
+      "EIF1AX",
+      7
+    ],
+    [
+      "ZFX",
+      7
+    ],
+    [
+      "USP9X",
+      7
+    ],
+    [
+      "KDM6A",
+      7
+    ],
+    [
+      "NUDT10",
+      7
+    ],
+    [
+      "NUDT11",
+      7
+    ],
+    [
+      "GSPT2",
+      7
+    ],
+    [
+      "KDM5C",
+      7
+    ],
+    [
+      "HNRNPH2",
+      7
+    ],
+    [
+      "RAB40AL",
+      7
+    ],
+    [
+      "RAB40A",
+      7
+    ],
+    [
+      "GNG5B",
+      7
+    ],
+    [
+      "TDGF1P3",
+      7
+    ],
+    [
+      "GLUD2",
+      7
+    ]
+  ],
+  "clingen_hi3_relocated_calls": [
+    {
+      "sample": "HG00253",
+      "gene": "SETD5",
+      "haplotype": 1,
+      "ex_ref": 22,
+      "ex_obs": 22,
+      "contig": "HG00253#1#CM094459.1"
+    },
+    {
+      "sample": "HG00253",
+      "gene": "VHL",
+      "haplotype": 1,
+      "ex_ref": 4,
+      "ex_obs": 4,
+      "contig": "HG00253#1#CM094459.1"
+    },
+    {
+      "sample": "HG00253",
+      "gene": "FOXP1",
+      "haplotype": 1,
+      "ex_ref": 16,
+      "ex_obs": 16,
+      "contig": "HG00253#1#CM094459.1"
+    },
+    {
+      "sample": "HG01358",
+      "gene": "CTCF",
+      "haplotype": 2,
+      "ex_ref": 10,
+      "ex_obs": 10,
+      "contig": "HG01358#2#CM089076.1"
+    },
+    {
+      "sample": "HG01358",
+      "gene": "ANKRD11",
+      "haplotype": 2,
+      "ex_ref": 11,
+      "ex_obs": 11,
+      "contig": "HG01358#2#CM089076.1"
+    },
+    {
+      "sample": "HG01928",
+      "gene": "CTCF",
+      "haplotype": 1,
+      "ex_ref": 10,
+      "ex_obs": 10,
+      "contig": "HG01928#1#CM088995.1"
+    },
+    {
+      "sample": "HG01928",
+      "gene": "ANKRD11",
+      "haplotype": 1,
+      "ex_ref": 11,
+      "ex_obs": 11,
+      "contig": "HG01928#1#CM088995.1"
+    },
+    {
+      "sample": "NA18967",
+      "gene": "CREBBP",
+      "haplotype": 1,
+      "ex_ref": 31,
+      "ex_obs": 31,
+      "contig": "NA18967#1#JBKABW010000016.1"
+    }
+  ],
+  "per_sample": {
+    "HG00097": {
+      "wave": "pilot",
+      "rows": 41191,
+      "native_intact": 40373,
+      "broken_orf": 442,
+      "deleted": 212,
+      "relocated_intact": 104,
+      "dispersed_dup": 11,
+      "partial_copy": 43,
+      "processed_retrocopy": 6,
+      "frameshift_restored": 77
+    },
+    "HG00099": {
+      "wave": "w01",
+      "rows": 41239,
+      "native_intact": 40332,
+      "broken_orf": 500,
+      "deleted": 221,
+      "relocated_intact": 107,
+      "dispersed_dup": 21,
+      "partial_copy": 54,
+      "processed_retrocopy": 4,
+      "frameshift_restored": 124
+    },
+    "HG00253": {
+      "wave": "w01",
+      "rows": 41249,
+      "native_intact": 39898,
+      "broken_orf": 450,
+      "deleted": 215,
+      "relocated_intact": 616,
+      "dispersed_dup": 11,
+      "partial_copy": 55,
+      "processed_retrocopy": 4,
+      "frameshift_restored": 90
+    },
+    "HG00350": {
+      "wave": "w01",
+      "rows": 41316,
+      "native_intact": 39863,
+      "broken_orf": 425,
+      "deleted": 217,
+      "relocated_intact": 738,
+      "dispersed_dup": 13,
+      "partial_copy": 55,
+      "processed_retrocopy": 5,
+      "frameshift_restored": 96
+    },
+    "HG00621": {
+      "wave": "w01",
+      "rows": 41275,
+      "native_intact": 39645,
+      "broken_orf": 470,
+      "deleted": 850,
+      "relocated_intact": 120,
+      "dispersed_dup": 15,
+      "partial_copy": 94,
+      "processed_retrocopy": 81,
+      "frameshift_restored": 117
+    },
+    "HG00741": {
+      "wave": "w01",
+      "rows": 41315,
+      "native_intact": 40467,
+      "broken_orf": 431,
+      "deleted": 221,
+      "relocated_intact": 123,
+      "dispersed_dup": 16,
+      "partial_copy": 53,
+      "processed_retrocopy": 4,
+      "frameshift_restored": 97
+    },
+    "HG01358": {
+      "wave": "w02",
+      "rows": 41336,
+      "native_intact": 39268,
+      "broken_orf": 508,
+      "deleted": 859,
+      "relocated_intact": 494,
+      "dispersed_dup": 18,
+      "partial_copy": 107,
+      "processed_retrocopy": 82,
+      "frameshift_restored": 118
+    },
+    "HG01928": {
+      "wave": "w02",
+      "rows": 41258,
+      "native_intact": 38819,
+      "broken_orf": 482,
+      "deleted": 845,
+      "relocated_intact": 919,
+      "dispersed_dup": 10,
+      "partial_copy": 102,
+      "processed_retrocopy": 81,
+      "frameshift_restored": 131
+    },
+    "HG02074": {
+      "wave": "w02",
+      "rows": 41256,
+      "native_intact": 39349,
+      "broken_orf": 482,
+      "deleted": 850,
+      "relocated_intact": 388,
+      "dispersed_dup": 15,
+      "partial_copy": 93,
+      "processed_retrocopy": 79,
+      "frameshift_restored": 127
+    },
+    "HG02391": {
+      "wave": "w02",
+      "rows": 41254,
+      "native_intact": 39434,
+      "broken_orf": 466,
+      "deleted": 847,
+      "relocated_intact": 314,
+      "dispersed_dup": 18,
+      "partial_copy": 94,
+      "processed_retrocopy": 81,
+      "frameshift_restored": 108
+    },
+    "NA18967": {
+      "wave": "w04",
+      "rows": 41179,
+      "native_intact": 39076,
+      "broken_orf": 481,
+      "deleted": 852,
+      "relocated_intact": 597,
+      "dispersed_dup": 8,
+      "partial_copy": 83,
+      "processed_retrocopy": 82,
+      "frameshift_restored": 119
+    },
+    "NA19700": {
+      "wave": "w04",
+      "rows": 41242,
+      "native_intact": 39313,
+      "broken_orf": 518,
+      "deleted": 848,
+      "relocated_intact": 367,
+      "dispersed_dup": 12,
+      "partial_copy": 103,
+      "processed_retrocopy": 81,
+      "frameshift_restored": 130
+    }
+  },
+  "two_substrate_52gene_concordance": {
+    "ABCA4": {
+      "mc_n_haps": 456,
+      "mc_native_intact": 453,
+      "mc_intact_rate": 0.9934,
+      "mc_unique_proteins": 67,
+      "mc_dedup_ratio": 6.76,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 8,
+      "lin_dedup_ratio": 3.0
+    },
+    "APC": {
+      "mc_n_haps": 448,
+      "mc_native_intact": 448,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 18,
+      "mc_dedup_ratio": 24.89,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 2,
+      "lin_dedup_ratio": 12.0
+    },
+    "APP": {
+      "mc_n_haps": 464,
+      "mc_native_intact": 463,
+      "mc_intact_rate": 0.9978,
+      "mc_unique_proteins": 6,
+      "mc_dedup_ratio": 77.17,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "ASL": {
+      "mc_n_haps": 199,
+      "mc_native_intact": 199,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 5,
+      "mc_dedup_ratio": 39.8,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "AUTS2": {
+      "mc_n_haps": 462,
+      "mc_native_intact": 449,
+      "mc_intact_rate": 0.9719,
+      "mc_unique_proteins": 26,
+      "mc_dedup_ratio": 17.27,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 3,
+      "lin_dedup_ratio": 8.0
+    },
+    "BCL11B": {
+      "mc_n_haps": 455,
+      "mc_native_intact": 455,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 4,
+      "mc_dedup_ratio": 113.75,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "BRCA1": {
+      "mc_n_haps": 456,
+      "mc_native_intact": 455,
+      "mc_intact_rate": 0.9978,
+      "mc_unique_proteins": 27,
+      "mc_dedup_ratio": 16.85,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 5,
+      "lin_dedup_ratio": 4.8
+    },
+    "BRCA2": {
+      "mc_n_haps": 414,
+      "mc_native_intact": 414,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 52,
+      "mc_dedup_ratio": 7.96,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 6,
+      "lin_dedup_ratio": 4.0
+    },
+    "C4A": {
+      "mc_n_haps": 202,
+      "mc_native_intact": 156,
+      "mc_intact_rate": 0.7723,
+      "mc_unique_proteins": 51,
+      "mc_dedup_ratio": 3.06,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 9,
+      "lin_dedup_ratio": 2.67
+    },
+    "C4B": {
+      "mc_n_haps": 195,
+      "mc_native_intact": 195,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 37,
+      "mc_dedup_ratio": 5.27,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 10,
+      "lin_dedup_ratio": 2.4
+    },
+    "CFTR": {
+      "mc_n_haps": 463,
+      "mc_native_intact": 463,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 28,
+      "mc_dedup_ratio": 16.54,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 3,
+      "lin_dedup_ratio": 8.0
+    },
+    "CYP2D6": {
+      "mc_n_haps": 105,
+      "mc_native_intact": 100,
+      "mc_intact_rate": 0.9524,
+      "mc_unique_proteins": 41,
+      "mc_dedup_ratio": 2.44,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 22,
+      "lin_native_intact": 22,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 0.9167,
+      "lin_unique_proteins": 6,
+      "lin_dedup_ratio": 3.67
+    },
+    "DLG4": {
+      "mc_n_haps": 410,
+      "mc_native_intact": 410,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 3,
+      "mc_dedup_ratio": 136.67,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "DMD": {
+      "mc_n_haps": 347,
+      "mc_native_intact": 346,
+      "mc_intact_rate": 0.9971,
+      "mc_unique_proteins": 77,
+      "mc_dedup_ratio": 4.49,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 17,
+      "lin_native_intact": 17,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 0.7083,
+      "lin_unique_proteins": 6,
+      "lin_dedup_ratio": 2.83
+    },
+    "DUX4": {
+      "mc_n_haps": 2,
+      "mc_native_intact": 2,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 1,
+      "mc_dedup_ratio": 2.0,
+      "lin_n_rows": 33,
+      "lin_intact_or_reloc": 32,
+      "lin_native_intact": 15,
+      "lin_relocated_intact": 10,
+      "lin_intact_rate": 1.3333,
+      "lin_unique_proteins": 5,
+      "lin_dedup_ratio": 6.4
+    },
+    "FAM90A26": {
+      "mc_n_haps": 17,
+      "mc_native_intact": 17,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 1,
+      "mc_dedup_ratio": 17.0,
+      "lin_n_rows": 68,
+      "lin_intact_or_reloc": 62,
+      "lin_native_intact": 2,
+      "lin_relocated_intact": 60,
+      "lin_intact_rate": 2.5833,
+      "lin_unique_proteins": 34,
+      "lin_dedup_ratio": 1.82
+    },
+    "FBN1": {
+      "mc_n_haps": 457,
+      "mc_native_intact": 432,
+      "mc_intact_rate": 0.9453,
+      "mc_unique_proteins": 24,
+      "mc_dedup_ratio": 18.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 2,
+      "lin_dedup_ratio": 12.0
+    },
+    "FOXG1": {
+      "mc_n_haps": 99,
+      "mc_native_intact": 99,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 5,
+      "mc_dedup_ratio": 19.8,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "GRB2": {
+      "mc_n_haps": 446,
+      "mc_native_intact": 446,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 1,
+      "mc_dedup_ratio": 446.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "HBA1": {
+      "mc_n_haps": 24,
+      "mc_native_intact": 24,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 1,
+      "mc_dedup_ratio": 24.0,
+      "lin_n_rows": 25,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 23,
+      "lin_relocated_intact": 1,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "HBA2": {
+      "mc_n_haps": 43,
+      "mc_native_intact": 33,
+      "mc_intact_rate": 0.7674,
+      "mc_unique_proteins": 1,
+      "mc_dedup_ratio": 33.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 23,
+      "lin_native_intact": 22,
+      "lin_relocated_intact": 1,
+      "lin_intact_rate": 0.9583,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 23.0
+    },
+    "KRAS": {
+      "mc_n_haps": 373,
+      "mc_native_intact": 373,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 1,
+      "mc_dedup_ratio": 373.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "LDLR": {
+      "mc_n_haps": 419,
+      "mc_native_intact": 419,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 8,
+      "mc_dedup_ratio": 52.38,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 23,
+      "lin_relocated_intact": 1,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 3,
+      "lin_dedup_ratio": 8.0
+    },
+    "LPA": {
+      "mc_n_haps": 459,
+      "mc_native_intact": 1,
+      "mc_intact_rate": 0.0022,
+      "mc_unique_proteins": 9,
+      "mc_dedup_ratio": 0.11,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 14,
+      "lin_native_intact": 14,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 0.5833,
+      "lin_unique_proteins": 4,
+      "lin_dedup_ratio": 3.5
+    },
+    "MEF2C": {
+      "mc_n_haps": 461,
+      "mc_native_intact": 461,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 1,
+      "mc_dedup_ratio": 461.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "MLH1": {
+      "mc_n_haps": 380,
+      "mc_native_intact": 380,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 14,
+      "mc_dedup_ratio": 27.14,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 23,
+      "lin_relocated_intact": 1,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 4,
+      "lin_dedup_ratio": 6.0
+    },
+    "MSH2": {
+      "mc_n_haps": 461,
+      "mc_native_intact": 461,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 12,
+      "mc_dedup_ratio": 38.42,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 3,
+      "lin_dedup_ratio": 8.0
+    },
+    "MYH7": {
+      "mc_n_haps": 278,
+      "mc_native_intact": 278,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 10,
+      "mc_dedup_ratio": 27.8,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 2,
+      "lin_dedup_ratio": 12.0
+    },
+    "NR2F1": {
+      "mc_n_haps": 137,
+      "mc_native_intact": 137,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 2,
+      "mc_dedup_ratio": 68.5,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "OR4F5": {
+      "mc_n_haps": 3,
+      "mc_native_intact": 3,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 3,
+      "mc_dedup_ratio": 1.0,
+      "lin_n_rows": 28,
+      "lin_intact_or_reloc": 27,
+      "lin_native_intact": 0,
+      "lin_relocated_intact": 27,
+      "lin_intact_rate": 1.125,
+      "lin_unique_proteins": 10,
+      "lin_dedup_ratio": 2.7
+    },
+    "OTOA": {
+      "mc_n_haps": 459,
+      "mc_native_intact": 457,
+      "mc_intact_rate": 0.9956,
+      "mc_unique_proteins": 11,
+      "mc_dedup_ratio": 41.55,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 2,
+      "lin_dedup_ratio": 12.0
+    },
+    "PAX6": {
+      "mc_n_haps": 431,
+      "mc_native_intact": 326,
+      "mc_intact_rate": 0.7564,
+      "mc_unique_proteins": 8,
+      "mc_dedup_ratio": 40.75,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 16,
+      "lin_native_intact": 16,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 0.6667,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 16.0
+    },
+    "PMS2": {
+      "mc_n_haps": 364,
+      "mc_native_intact": 362,
+      "mc_intact_rate": 0.9945,
+      "mc_unique_proteins": 37,
+      "mc_dedup_ratio": 9.78,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 7,
+      "lin_dedup_ratio": 3.43
+    },
+    "POU3F4": {
+      "mc_n_haps": 57,
+      "mc_native_intact": 57,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 1,
+      "mc_dedup_ratio": 57.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 17,
+      "lin_native_intact": 17,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 0.7083,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 17.0
+    },
+    "RB1": {
+      "mc_n_haps": 464,
+      "mc_native_intact": 464,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 5,
+      "mc_dedup_ratio": 92.8,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "RHD": {
+      "mc_n_haps": 367,
+      "mc_native_intact": 361,
+      "mc_intact_rate": 0.9837,
+      "mc_unique_proteins": 24,
+      "mc_dedup_ratio": 15.04,
+      "lin_n_rows": 30,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 5,
+      "lin_dedup_ratio": 4.8
+    },
+    "SATB2": {
+      "mc_n_haps": 459,
+      "mc_native_intact": 459,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 3,
+      "mc_dedup_ratio": 153.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "SCN1A": {
+      "mc_n_haps": 452,
+      "mc_native_intact": 452,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 12,
+      "mc_dedup_ratio": 37.67,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 3,
+      "lin_dedup_ratio": 8.0
+    },
+    "SCN5A": {
+      "mc_n_haps": 463,
+      "mc_native_intact": 462,
+      "mc_intact_rate": 0.9978,
+      "mc_unique_proteins": 27,
+      "mc_dedup_ratio": 17.11,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 23,
+      "lin_native_intact": 22,
+      "lin_relocated_intact": 1,
+      "lin_intact_rate": 0.9583,
+      "lin_unique_proteins": 5,
+      "lin_dedup_ratio": 4.6
+    },
+    "SHANK3": {
+      "mc_n_haps": 453,
+      "mc_native_intact": 4,
+      "mc_intact_rate": 0.0088,
+      "mc_unique_proteins": 40,
+      "mc_dedup_ratio": 0.1,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 2,
+      "lin_dedup_ratio": 12.0
+    },
+    "SHH": {
+      "mc_n_haps": 319,
+      "mc_native_intact": 319,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 4,
+      "mc_dedup_ratio": 79.75,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "SMN1": {
+      "mc_n_haps": 380,
+      "mc_native_intact": 380,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 7,
+      "mc_dedup_ratio": 54.29,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "SMN2": {
+      "mc_n_haps": 299,
+      "mc_native_intact": 298,
+      "mc_intact_rate": 0.9967,
+      "mc_unique_proteins": 4,
+      "mc_dedup_ratio": 74.5,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "SOX9": {
+      "mc_n_haps": 84,
+      "mc_native_intact": 84,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 3,
+      "mc_dedup_ratio": 28.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "STRC": {
+      "mc_n_haps": 233,
+      "mc_native_intact": 214,
+      "mc_intact_rate": 0.9185,
+      "mc_unique_proteins": 28,
+      "mc_dedup_ratio": 7.64,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 3,
+      "lin_dedup_ratio": 8.0
+    },
+    "TP53": {
+      "mc_n_haps": 367,
+      "mc_native_intact": 367,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 11,
+      "mc_dedup_ratio": 33.36,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 5,
+      "lin_dedup_ratio": 4.8
+    },
+    "TWIST1": {
+      "mc_n_haps": 459,
+      "mc_native_intact": 459,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 5,
+      "mc_dedup_ratio": 91.8,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 3,
+      "lin_dedup_ratio": 8.0
+    },
+    "USP17L3": {
+      "mc_n_haps": 20,
+      "mc_native_intact": 20,
+      "mc_intact_rate": 1.0,
+      "mc_unique_proteins": 9,
+      "mc_dedup_ratio": 2.22,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 8,
+      "lin_relocated_intact": 16,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 15,
+      "lin_dedup_ratio": 1.6
+    },
+    "USP17L8": {
+      "mc_n_haps": 24,
+      "mc_native_intact": 23,
+      "mc_intact_rate": 0.9583,
+      "mc_unique_proteins": 16,
+      "mc_dedup_ratio": 1.44,
+      "lin_n_rows": 26,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 4,
+      "lin_relocated_intact": 20,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 12,
+      "lin_dedup_ratio": 2.0
+    },
+    "VHL": {
+      "mc_n_haps": 190,
+      "mc_native_intact": 189,
+      "mc_intact_rate": 0.9947,
+      "mc_unique_proteins": 7,
+      "mc_dedup_ratio": 27.0,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 23,
+      "lin_relocated_intact": 1,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    },
+    "WASHC1": {
+      "mc_n_haps": 445,
+      "mc_native_intact": 14,
+      "mc_intact_rate": 0.0315,
+      "mc_unique_proteins": 39,
+      "mc_dedup_ratio": 0.36,
+      "lin_n_rows": 51,
+      "lin_intact_or_reloc": 44,
+      "lin_native_intact": 6,
+      "lin_relocated_intact": 38,
+      "lin_intact_rate": 1.8333,
+      "lin_unique_proteins": 23,
+      "lin_dedup_ratio": 1.91
+    },
+    "YAP1": {
+      "mc_n_haps": 458,
+      "mc_native_intact": 457,
+      "mc_intact_rate": 0.9978,
+      "mc_unique_proteins": 4,
+      "mc_dedup_ratio": 114.25,
+      "lin_n_rows": 24,
+      "lin_intact_or_reloc": 24,
+      "lin_native_intact": 24,
+      "lin_relocated_intact": 0,
+      "lin_intact_rate": 1.0,
+      "lin_unique_proteins": 1,
+      "lin_dedup_ratio": 24.0
+    }
+  },
+  "purged_wave_inputs": [
+    {
+      "wave": "w01",
+      "purged_dir": "/scratch/hohndor/bandwidth/hapli-ismb/wave_in/w01"
+    },
+    {
+      "wave": "w02",
+      "purged_dir": "/scratch/hohndor/bandwidth/hapli-ismb/wave_in/w02"
+    },
+    {
+      "wave": "w03",
+      "purged_dir": "/scratch/hohndor/bandwidth/hapli-ismb/wave_in/w03"
+    },
+    {
+      "wave": "w04",
+      "purged_dir": "/scratch/hohndor/bandwidth/hapli-ismb/wave_in/w04"
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "total_rows": 16382,
+  "n_genes": 52,
+  "copy_types": {
+    "native_intact": 14800,
+    "partial_copy": 1572,
+    "deleted": 10
+  },
+  "unique_gene_protein_alleles": 841,
+  "per_gene": {
+    "ABCA4": {
+      "n_haps": 456,
+      "native_intact": 453,
+      "partial_copy": 3,
+      "deleted": 0,
+      "intact_rate": 0.9934,
+      "unique_proteins": 67,
+      "dedup_ratio": 6.76
+    },
+    "APC": {
+      "n_haps": 448,
+      "native_intact": 448,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 18,
+      "dedup_ratio": 24.89
+    },
+    "APP": {
+      "n_haps": 464,
+      "native_intact": 463,
+      "partial_copy": 1,
+      "deleted": 0,
+      "intact_rate": 0.9978,
+      "unique_proteins": 6,
+      "dedup_ratio": 77.17
+    },
+    "ASL": {
+      "n_haps": 199,
+      "native_intact": 199,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 5,
+      "dedup_ratio": 39.8
+    },
+    "AUTS2": {
+      "n_haps": 462,
+      "native_intact": 449,
+      "partial_copy": 13,
+      "deleted": 0,
+      "intact_rate": 0.9719,
+      "unique_proteins": 26,
+      "dedup_ratio": 17.27
+    },
+    "BCL11B": {
+      "n_haps": 455,
+      "native_intact": 455,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 4,
+      "dedup_ratio": 113.75
+    },
+    "BRCA1": {
+      "n_haps": 456,
+      "native_intact": 455,
+      "partial_copy": 1,
+      "deleted": 0,
+      "intact_rate": 0.9978,
+      "unique_proteins": 27,
+      "dedup_ratio": 16.85
+    },
+    "BRCA2": {
+      "n_haps": 414,
+      "native_intact": 414,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 52,
+      "dedup_ratio": 7.96
+    },
+    "C4A": {
+      "n_haps": 202,
+      "native_intact": 156,
+      "partial_copy": 46,
+      "deleted": 0,
+      "intact_rate": 0.7723,
+      "unique_proteins": 51,
+      "dedup_ratio": 3.06
+    },
+    "C4B": {
+      "n_haps": 195,
+      "native_intact": 195,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 37,
+      "dedup_ratio": 5.27
+    },
+    "CFTR": {
+      "n_haps": 463,
+      "native_intact": 463,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 28,
+      "dedup_ratio": 16.54
+    },
+    "CYP2D6": {
+      "n_haps": 105,
+      "native_intact": 100,
+      "partial_copy": 5,
+      "deleted": 0,
+      "intact_rate": 0.9524,
+      "unique_proteins": 41,
+      "dedup_ratio": 2.44
+    },
+    "DLG4": {
+      "n_haps": 410,
+      "native_intact": 410,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 3,
+      "dedup_ratio": 136.67
+    },
+    "DMD": {
+      "n_haps": 347,
+      "native_intact": 346,
+      "partial_copy": 1,
+      "deleted": 0,
+      "intact_rate": 0.9971,
+      "unique_proteins": 77,
+      "dedup_ratio": 4.49
+    },
+    "DUX4": {
+      "n_haps": 2,
+      "native_intact": 2,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 1,
+      "dedup_ratio": 2.0
+    },
+    "FAM90A26": {
+      "n_haps": 17,
+      "native_intact": 17,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 1,
+      "dedup_ratio": 17.0
+    },
+    "FBN1": {
+      "n_haps": 457,
+      "native_intact": 432,
+      "partial_copy": 25,
+      "deleted": 0,
+      "intact_rate": 0.9453,
+      "unique_proteins": 24,
+      "dedup_ratio": 18.0
+    },
+    "FOXG1": {
+      "n_haps": 99,
+      "native_intact": 99,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 5,
+      "dedup_ratio": 19.8
+    },
+    "GRB2": {
+      "n_haps": 446,
+      "native_intact": 446,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 1,
+      "dedup_ratio": 446.0
+    },
+    "HBA1": {
+      "n_haps": 24,
+      "native_intact": 24,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 1,
+      "dedup_ratio": 24.0
+    },
+    "HBA2": {
+      "n_haps": 43,
+      "native_intact": 33,
+      "partial_copy": 0,
+      "deleted": 10,
+      "intact_rate": 0.7674,
+      "unique_proteins": 1,
+      "dedup_ratio": 33.0
+    },
+    "KRAS": {
+      "n_haps": 373,
+      "native_intact": 373,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 1,
+      "dedup_ratio": 373.0
+    },
+    "LDLR": {
+      "n_haps": 419,
+      "native_intact": 419,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 8,
+      "dedup_ratio": 52.38
+    },
+    "LPA": {
+      "n_haps": 459,
+      "native_intact": 1,
+      "partial_copy": 458,
+      "deleted": 0,
+      "intact_rate": 0.0022,
+      "unique_proteins": 9,
+      "dedup_ratio": 0.11
+    },
+    "MEF2C": {
+      "n_haps": 461,
+      "native_intact": 461,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 1,
+      "dedup_ratio": 461.0
+    },
+    "MLH1": {
+      "n_haps": 380,
+      "native_intact": 380,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 14,
+      "dedup_ratio": 27.14
+    },
+    "MSH2": {
+      "n_haps": 461,
+      "native_intact": 461,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 12,
+      "dedup_ratio": 38.42
+    },
+    "MYH7": {
+      "n_haps": 278,
+      "native_intact": 278,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 10,
+      "dedup_ratio": 27.8
+    },
+    "NR2F1": {
+      "n_haps": 137,
+      "native_intact": 137,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 2,
+      "dedup_ratio": 68.5
+    },
+    "OR4F5": {
+      "n_haps": 3,
+      "native_intact": 3,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 3,
+      "dedup_ratio": 1.0
+    },
+    "OTOA": {
+      "n_haps": 459,
+      "native_intact": 457,
+      "partial_copy": 2,
+      "deleted": 0,
+      "intact_rate": 0.9956,
+      "unique_proteins": 11,
+      "dedup_ratio": 41.55
+    },
+    "PAX6": {
+      "n_haps": 431,
+      "native_intact": 326,
+      "partial_copy": 105,
+      "deleted": 0,
+      "intact_rate": 0.7564,
+      "unique_proteins": 8,
+      "dedup_ratio": 40.75
+    },
+    "PMS2": {
+      "n_haps": 364,
+      "native_intact": 362,
+      "partial_copy": 2,
+      "deleted": 0,
+      "intact_rate": 0.9945,
+      "unique_proteins": 37,
+      "dedup_ratio": 9.78
+    },
+    "POU3F4": {
+      "n_haps": 57,
+      "native_intact": 57,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 1,
+      "dedup_ratio": 57.0
+    },
+    "RB1": {
+      "n_haps": 464,
+      "native_intact": 464,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 5,
+      "dedup_ratio": 92.8
+    },
+    "RHD": {
+      "n_haps": 367,
+      "native_intact": 361,
+      "partial_copy": 6,
+      "deleted": 0,
+      "intact_rate": 0.9837,
+      "unique_proteins": 24,
+      "dedup_ratio": 15.04
+    },
+    "SATB2": {
+      "n_haps": 459,
+      "native_intact": 459,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 3,
+      "dedup_ratio": 153.0
+    },
+    "SCN1A": {
+      "n_haps": 452,
+      "native_intact": 452,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 12,
+      "dedup_ratio": 37.67
+    },
+    "SCN5A": {
+      "n_haps": 463,
+      "native_intact": 462,
+      "partial_copy": 1,
+      "deleted": 0,
+      "intact_rate": 0.9978,
+      "unique_proteins": 27,
+      "dedup_ratio": 17.11
+    },
+    "SHANK3": {
+      "n_haps": 453,
+      "native_intact": 4,
+      "partial_copy": 449,
+      "deleted": 0,
+      "intact_rate": 0.0088,
+      "unique_proteins": 40,
+      "dedup_ratio": 0.1
+    },
+    "SHH": {
+      "n_haps": 319,
+      "native_intact": 319,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 4,
+      "dedup_ratio": 79.75
+    },
+    "SMN1": {
+      "n_haps": 380,
+      "native_intact": 380,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 7,
+      "dedup_ratio": 54.29
+    },
+    "SMN2": {
+      "n_haps": 299,
+      "native_intact": 298,
+      "partial_copy": 1,
+      "deleted": 0,
+      "intact_rate": 0.9967,
+      "unique_proteins": 4,
+      "dedup_ratio": 74.5
+    },
+    "SOX9": {
+      "n_haps": 84,
+      "native_intact": 84,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 3,
+      "dedup_ratio": 28.0
+    },
+    "STRC": {
+      "n_haps": 233,
+      "native_intact": 214,
+      "partial_copy": 19,
+      "deleted": 0,
+      "intact_rate": 0.9185,
+      "unique_proteins": 28,
+      "dedup_ratio": 7.64
+    },
+    "TP53": {
+      "n_haps": 367,
+      "native_intact": 367,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 11,
+      "dedup_ratio": 33.36
+    },
+    "TWIST1": {
+      "n_haps": 459,
+      "native_intact": 459,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 5,
+      "dedup_ratio": 91.8
+    },
+    "USP17L3": {
+      "n_haps": 20,
+      "native_intact": 20,
+      "partial_copy": 0,
+      "deleted": 0,
+      "intact_rate": 1.0,
+      "unique_proteins": 9,
+      "dedup_ratio": 2.22
+    },
+    "USP17L8": {
+      "n_haps": 24,
+      "native_intact": 23,
+      "partial_copy": 1,
+      "deleted": 0,
+      "intact_rate": 0.9583,
+      "unique_proteins": 16,
+      "dedup_ratio": 1.44
+    },
+    "VHL": {
+      "n_haps": 190,
+      "native_intact": 189,
+      "partial_copy": 1,
+      "deleted": 0,
+      "intact_rate": 0.9947,
+      "unique_proteins": 7,
+      "dedup_ratio": 27.0
+    },
+    "WASHC1": {
+      "n_haps": 445,
+      "native_intact": 14,
+      "partial_copy": 431,
+      "deleted": 0,
+      "intact_rate": 0.0315,
+      "unique_proteins": 39,
+      "dedup_ratio": 0.36
+    },
+    "YAP1": {
+      "n_haps": 458,
+      "native_intact": 457,
+      "partial_copy": 1,
+      "deleted": 0,
+      "intact_rate": 0.9978,
+      "unique_proteins": 4,
+      "dedup_ratio": 114.25
+    }
+  }
+}

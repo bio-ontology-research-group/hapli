@@ -1,0 +1,149 @@
+{
+  "n_samples": 12,
+  "samples": [
+    "HG00097",
+    "HG00099",
+    "HG00253",
+    "HG00350",
+    "HG00621",
+    "HG00741",
+    "HG01358",
+    "HG01928",
+    "HG02074",
+    "HG02391",
+    "NA18967",
+    "NA19700"
+  ],
+  "superpopulations": {
+    "UNK": 12
+  },
+  "sexes": {
+    "UNK": 12
+  },
+  "total_relocated_intact": 4887,
+  "n_big_shift_contigs": 12,
+  "all_relocated_breakdown": {
+    "same_chrom_contig_coord_shift": {
+      "calls": 3532,
+      "pct": 72.27
+    },
+    "sex_chrom_xy_gametolog": {
+      "calls": 416,
+      "pct": 8.51
+    },
+    "segdup_subtelomeric_multicopy": {
+      "calls": 378,
+      "pct": 7.73
+    },
+    "same_chrom_local_inversion_or_sv": {
+      "calls": 325,
+      "pct": 6.65
+    },
+    "mitochondrial_or_numt": {
+      "calls": 145,
+      "pct": 2.97
+    },
+    "other_cross_chrom_autosomal": {
+      "calls": 86,
+      "pct": 1.76
+    },
+    "two_exon_intron_loss": {
+      "calls": 5,
+      "pct": 0.1
+    }
+  },
+  "cross_chrom_total": 1030,
+  "cross_chrom_breakdown": {
+    "sex_chrom_xy_gametolog": {
+      "calls": 416,
+      "pct": 40.39
+    },
+    "segdup_subtelomeric_multicopy": {
+      "calls": 378,
+      "pct": 36.7
+    },
+    "mitochondrial_or_numt": {
+      "calls": 145,
+      "pct": 14.08
+    },
+    "other_cross_chrom_autosomal": {
+      "calls": 86,
+      "pct": 8.35
+    },
+    "two_exon_intron_loss": {
+      "calls": 5,
+      "pct": 0.49
+    }
+  },
+  "cross_chrom_clingen_hi3": 0,
+  "other_cross_chrom_top20": [
+    [
+      "RAB40AL",
+      7
+    ],
+    [
+      "RAB40A",
+      7
+    ],
+    [
+      "GNG5B",
+      7
+    ],
+    [
+      "TDGF1P3",
+      7
+    ],
+    [
+      "GLUD2",
+      7
+    ],
+    [
+      "RAP2C",
+      7
+    ],
+    [
+      "UBE2NL",
+      7
+    ],
+    [
+      "GDI1",
+      7
+    ],
+    [
+      "SPRY3",
+      7
+    ],
+    [
+      "HMGB3",
+      6
+    ],
+    [
+      "TPTE",
+      5
+    ],
+    [
+      "DUSP22",
+      4
+    ],
+    [
+      "RABL2A",
+      3
+    ],
+    [
+      "RPEL1",
+      2
+    ],
+    [
+      "SCGB1C1",
+      1
+    ],
+    [
+      "SCGB1C2",
+      1
+    ],
+    [
+      "RAMACL",
+      1
+    ]
+  ]
+}

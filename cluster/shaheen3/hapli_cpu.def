@@ -1,0 +1,43 @@
+Bootstrap: docker
+From: mambaorg/micromamba:1.5.10-noble
+
+%labels
+    Author "Robert Hoehndorf Lab (KAUST)"
+    Description "Single-inode Singularity/Apptainer CPU container for hapli ISMB whole-genome & pangenome workflows on Shaheen III (k10018)"
+
+%environment
+    export PATH=/opt/conda/envs/hapli/bin:/opt/conda/bin:$PATH
+    export LC_ALL=C.UTF-8
+    export LANG=C.UTF-8
+
+%post
+    micromamba create -y -n hapli -c conda-forge -c bioconda \
+        python=3.11 \
+        bcftools=1.21 \
+        samtools=1.21 \
+        htslib=1.21 \
+        minimap2=2.28 \
+        miniprot=0.13 \
+        mmseqs2 \
+        vg \
+        odgi \
+        pysam \
+        biopython \
+        pyarrow \
+        python-lmdb \
+        pydantic \
+        typer \
+        rich \
+        tqdm \
+        scipy \
+        scikit-learn \
+        awscli \
+        git \
+        curl \
+        pigz \
+        zstd
+    /opt/conda/envs/hapli/bin/pip install --no-cache-dir \
+        git+https://github.com/agshumate/Liftoff \
+        duckdb
+    micromamba clean -a -y
+    rm -rf /tmp/* /var/tmp/*

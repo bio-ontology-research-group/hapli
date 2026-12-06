@@ -1,0 +1,102 @@
+[
+  {
+    "tier": "Tier2",
+    "subject": "hapli",
+    "attack_name": "same_codon_translation_artifact",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_same_codon": 2513,
+      "n_cross_codon": 381,
+      "n_long_range_gt30bp": 291,
+      "auroc_all": 0.8763,
+      "auroc_same_codon": 0.9937,
+      "auroc_cross_codon": 0.6702,
+      "auroc_long_range": 0.6477
+    },
+    "critique": "Cross-codon (>2 bp) AUROC=0.6702 (long-range >30 bp=0.6477) holds independently of same-codon MNVs (0.9937)."
+  },
+  {
+    "tier": "Tier2",
+    "subject": "hapli",
+    "attack_name": "single_variant_confounding",
+    "verdict": "PASS",
+    "metric_summary": {
+      "auroc_joint": 0.8763,
+      "auroc_single_only": 0.1022,
+      "delta_auroc": 0.7741
+    },
+    "critique": "Joint scoring genuinely improves over single-variant baseline (AUROC 0.1022 -> 0.8763, gain=+0.7741)."
+  },
+  {
+    "tier": "Tier3",
+    "subject": "hapli",
+    "attack_name": "synthetic_vs_real_separation",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_synthetic": 20,
+      "n_real": 69
+    },
+    "critique": "Includes 69 real biological relocation/decoy/BCA loci evaluated separately from 20 synthetic controls."
+  },
+  {
+    "tier": "Tier3",
+    "subject": "hapli",
+    "attack_name": "retrocopy_and_pseudogene_false_rescue",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_decoys": 27,
+      "false_rescues": 0,
+      "false_rescue_rate": 0.0
+    },
+    "critique": "Retrocopy & pseudogene decoy false-rescue rate held at 0.0% (0/27 <= 5%)."
+  },
+  {
+    "tier": "Tier3",
+    "subject": "hapli",
+    "attack_name": "position_effect_blindness",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_position_effect": 12,
+      "caught_as_pathogenic": 1,
+      "sensitivity": 0.0833
+    },
+    "critique": "CAVEAT_CDS_ONLY_BLIND_TO_POSITION_EFFECT: Only 8.3% (1/12) of pathogenic ectopic position-effect relocations were flagged as non-functional; intact-CDS bias persists."
+  },
+  {
+    "tier": "Tier3",
+    "subject": "hapli",
+    "attack_name": "native_control_preservation",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_native": 10,
+      "preserved": 10,
+      "preservation_rate": 1.0
+    },
+    "critique": "Preserves 100.0% (10/10 >= 80%) of real native intact controls."
+  },
+  {
+    "tier": "Tier4",
+    "subject": "hapli",
+    "attack_name": "naive_phased_min_null",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_eval": 8,
+      "auroc_hapli": 1.0,
+      "auroc_naive_phased_min": 0.875,
+      "delta": 0.125
+    },
+    "critique": "Beats naive phased min(hap1, hap2) on hard diploid regimes (AUROC 0.875 -> 1.0, delta=+0.1250)."
+  },
+  {
+    "tier": "Tier4",
+    "subject": "hapli",
+    "attack_name": "regime5_trans_over_rescue",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_true_recessive_path": 271,
+      "false_trans_rescues": 0,
+      "false_rescue_rate": 0.0
+    },
+    "critique": "Regime 5 false-rescue rate on non-complementing recessive disease cases is 0.0% (0/271 <= 2%)."
+  }
+]

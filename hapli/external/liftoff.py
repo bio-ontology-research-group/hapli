@@ -150,6 +150,42 @@ def parse_lifted_gff(gff_path: Path) -> dict[str, PresenceCall]:
     return result
 
 
+def parse_lifted_gff_all_copies(gff_path: Path) -> dict[str, list[PresenceCall]]:
+    """Parse a Liftoff GFF3 preserving ALL distinct lifted copies per gene.
+
+    Unlike `parse_lifted_gff` (which collapses extra copies into a single
+    `PresenceCall.extra_copy_number` counter), this retains every copy's
+    individual `(seqid, start, end, strand, coverage, sequence_identity)`
+    needed for whole-genome relocation & dispersed-duplication analysis.
+    """
+    result: dict[str, list[PresenceCall]] = {}
+    if not gff_path.exists():
+        return result
+    with gff_path.open() as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) < 9 or parts[2] != "gene":
+                continue
+            attrs = _parse_gff_attrs(parts[8])
+            call = _classify_gene(attrs)
+            call.seqid = parts[0]
+            call.start = int(parts[3])
+            call.end = int(parts[4])
+            call.strand = parts[6] if parts[6] in ("+", "-") else None
+            call.flags["lifted_gene_id"] = attrs.get("ID", "")
+
+            gene_id = attrs.get("ID", "")
+            base_id = _COPY_SUFFIX.sub("", gene_id) if gene_id else ""
+            name = attrs.get("Name", "")
+            gene_name = attrs.get("gene_name", "")
+            keys = {k for k in (base_id, name, gene_name) if k}
+            for key in keys:
+                result.setdefault(key, []).append(call)
+    return result
+
+
 def parse_unmapped(unmapped_path: Path) -> set[str]:
     if not unmapped_path.exists():
         return set()
@@ -169,6 +205,7 @@ def run_liftoff(
     intermediate_dir: Path | None = None,
     polish: bool = False,
     copies: bool = False,
+    cleanup_intermediate: bool = False,
     extra_args: list[str] | None = None,
     liftoff_path: str = DEFAULT_LIFTOFF,
     logger: logging.Logger | None = None,
@@ -208,13 +245,30 @@ def run_liftoff(
     out_gff.parent.mkdir(parents=True, exist_ok=True)
     intermediate_dir.mkdir(parents=True, exist_ok=True)
 
-    cmd = [
-        liftoff_path,
-        "-g", str(reference_gff),
-        "-o", str(out_gff),
-        "-u", str(unmapped_txt),
-        "-dir", str(intermediate_dir),
-    ]
+    # Isolate Liftoff's auto-generated `<gff>_db` SQLite database inside the private
+    # `intermediate_dir` (via symlink) so parallel Liftoff workers sharing one reference
+    # GFF never collide on SQLite creation or pollute read-only / Lustre reference dirs.
+    has_explicit_db = bool(extra_args and "-db" in extra_args)
+    if has_explicit_db:
+        cmd = [
+            liftoff_path,
+            "-o", str(out_gff),
+            "-u", str(unmapped_txt),
+            "-dir", str(intermediate_dir),
+        ]
+    else:
+        gff_src = Path(reference_gff).resolve()
+        local_gff = intermediate_dir / gff_src.name
+        if local_gff.exists() or local_gff.is_symlink():
+            local_gff.unlink()
+        local_gff.symlink_to(gff_src)
+        cmd = [
+            liftoff_path,
+            "-g", str(local_gff),
+            "-o", str(out_gff),
+            "-u", str(unmapped_txt),
+            "-dir", str(intermediate_dir),
+        ]
     if polish:
         cmd.append("-polish")
     if copies:
@@ -246,10 +300,16 @@ def run_liftoff(
     present = {gid for gid, p in presence.items() if p.status != "deleted"}
     absent = set(unmapped)
 
+    if cleanup_intermediate and intermediate_dir.exists():
+        shutil.rmtree(intermediate_dir, ignore_errors=True)
+        intermediate_dir_out: Path | None = None
+    else:
+        intermediate_dir_out = intermediate_dir
+
     return LiftoffResult(
         lifted_gff=effective_gff,
         unmapped_txt=unmapped_txt,
-        intermediate_dir=intermediate_dir,
+        intermediate_dir=intermediate_dir_out,
         presence=presence,
         present_gene_ids=present,
         absent_gene_ids=absent,

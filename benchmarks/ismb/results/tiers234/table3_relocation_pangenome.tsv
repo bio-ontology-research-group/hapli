@@ -1,0 +1,8 @@
+source	true_class	n	median_borzoi_active_log2fc	median_borzoi_tss_cos	median_borzoi_wide_cos	cds_only_rescue_rate	hapli_borzoi_rescue_rate
+hprc2	functional_relocation	20	-0.871	0.7464	0.8419	1.0	0.15
+hprc2	native_control	10	-0.0145	0.9989	0.998	1.0	1.0
+hprc2	processed_retrocopy	3	0.1018	0.9603	0.918	0.3333	0.0
+redin_bca	ectopic_position_effect	12	-0.0567	0.9741	0.9663	1.0	0.9167
+retrocopy_db	processed_retrocopy	24	-5.5126	0.058	0.521	1.0	0.0
+synthetic	functional_relocation	10	-0.0004	0.9991	0.9974	1.0	1.0
+synthetic	true_deletion	10	-10.0	0.0	0.0	0.0	0.0

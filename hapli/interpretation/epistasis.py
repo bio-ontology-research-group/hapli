@@ -49,11 +49,11 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Sequence
+from typing import Any, Sequence
 
 import numpy as np
 
-from ..core.schema import EpistasisResidual
+from ..core.schema import EpistasisClass, EpistasisResidual, StructuralEpistasisScore
 from .esm_scoring import ESM2Scorer, EsmNotAvailable
 
 
@@ -202,9 +202,113 @@ def compute_residuals_for_diff(
     )
 
 
+def classify_epistasis(
+    s_additive: float,
+    s_joint: float,
+    residual: float,
+    *,
+    dddg_epistasis: float | None = None,
+    residual_threshold: float = 1.0,
+    dddg_threshold: float = 0.5,
+    lof_cutoff: float = -3.0,
+    benign_cutoff: float = -1.5,
+) -> EpistasisClass:
+    """Classify multi-variant interaction into `{none, additive, cis_rescue, cis_synergy}`.
+
+    Uses sequence residual (`residual = s_joint - s_additive`, where positive
+    means rescued/less deleterious and negative means synergistic LoF) and,
+    when available, 3D thermodynamic coupling `dddg_epistasis = ddg_ab - (ddg_a + ddg_b)`
+    (using standard ΔΔG destabilization > 0 convention, so negative ΔΔΔG means
+    stabilizing rescue and positive ΔΔΔG means synergistic destabilization!).
+    """
+    if dddg_epistasis is not None:
+        if dddg_epistasis <= -dddg_threshold and residual >= 0.0:
+            return "cis_rescue"
+        if dddg_epistasis >= dddg_threshold and residual <= 0.0:
+            return "cis_synergy"
+
+    if residual >= residual_threshold and s_additive <= lof_cutoff and s_joint > s_additive:
+        return "cis_rescue"
+    if residual <= -residual_threshold and s_joint <= lof_cutoff and s_additive >= benign_cutoff:
+        return "cis_synergy"
+    if abs(residual) >= residual_threshold:
+        return "cis_rescue" if residual > 0 else "cis_synergy"
+    return "additive"
+
+
+def compute_symmetric_masked_epistasis(
+    scorer: Any,
+    inp: EpistasisInput,
+    *,
+    min_substitutions: int = 2,
+    residual_threshold: float = 1.0,
+    model_label: str | None = None,
+) -> StructuralEpistasisScore:
+    """Exact, symmetric, scale-matched masked-marginal conditional epistasis.
+
+    For substitution set M = {(p_m, r_m, a_m)}_{m=1..k}:
+      - Δ_m(R) = log p(a_m | R_{\\p_m}) - log p(r_m | R_{\\p_m})
+      - Δ_m(H) = log p(a_m | H_{\\p_m}) - log p(r_m | H_{\\p_m})
+      - S_additive = Σ_m Δ_m(R)
+      - S_joint    = Σ_m 0.5 * [Δ_m(R) + Δ_m(H)]
+      - Residual   = S_joint - S_additive = 0.5 * Σ_m [Δ_m(H) - Δ_m(R)]
+
+    Properties (eliminating the unmasked full-sequence PLL scale mismatch):
+      1. For k=2, H_{\\p_2} == R^{1->a_1}_{\\p_2}, so S_joint is the exact average
+         of both mutational trajectories (R -> R^1 -> H) and (R -> R^2 -> H).
+      2. Strictly symmetric in mutation order.
+      3. Identically 0.0 on any site-independent (additive) probability model.
+      4. Requires only 2k masked forward passes (1 GPU batch!).
+    """
+    mname = model_label or getattr(scorer, "model_name", "masked_plm")
+    positions = list(inp.substitution_positions)
+    n = len(positions)
+    if (
+        not inp.ref_seq
+        or not inp.hap_seq
+        or len(inp.ref_seq) != len(inp.hap_seq)
+        or n < min_substitutions
+    ):
+        return StructuralEpistasisScore(
+            transcript=inp.transcript,
+            haplotype=inp.haplotype,
+            model_name=mname,
+            n_variants=n,
+            epistasis_class="none",
+        )
+
+    ref_aas = [inp.ref_seq[p - 1] for p in positions]
+    alt_aas = [inp.hap_seq[p - 1] for p in positions]
+
+    delta_in_ref = scorer.masked_log_odds_at_sites(inp.ref_seq, positions, ref_aas, alt_aas)
+    delta_in_hap = scorer.masked_log_odds_at_sites(inp.hap_seq, positions, ref_aas, alt_aas)
+
+    s_additive = float(np.sum(delta_in_ref))
+    s_joint = float(0.5 * np.sum(delta_in_ref + delta_in_hap))
+    residual = float(s_joint - s_additive)
+    max_sep = max(positions) - min(positions) if len(positions) >= 2 else 0
+    epi_cls = classify_epistasis(
+        s_additive, s_joint, residual, residual_threshold=residual_threshold
+    )
+
+    return StructuralEpistasisScore(
+        transcript=inp.transcript,
+        haplotype=inp.haplotype,
+        model_name=mname,
+        n_variants=n,
+        s_additive=s_additive,
+        s_joint=s_joint,
+        residual=residual,
+        max_seq_separation=max_sep,
+        epistasis_class=epi_cls,
+    )
+
+
 __all__ = [
     "EpistasisInput",
+    "classify_epistasis",
     "compute_residual",
     "compute_residuals_for_diff",
+    "compute_symmetric_masked_epistasis",
     "substitution_positions",
 ]

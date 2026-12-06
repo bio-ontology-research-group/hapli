@@ -1,0 +1,20 @@
+model	stratum	n	n_rescue	n_synergy	rescue_auroc_residual	rescue_auprc_residual	synergy_auroc_residual	synergy_auprc_residual	spearman_residual_vs_e_exp	spearman_joint_vs_sab	spearman_add_vs_sab
+thermompnn_d_human_pg_zeroshot	all	94050	41	2246	0.6666	0.0011	0.441	0.0203	-0.0494	0.2876	0.2824
+thermompnn_d_human_pg_zeroshot	human_only	94050	41	2246	0.6666	0.0011	0.441	0.0203	-0.0494	0.2876	0.2824
+thermompnn_d_human_pg_zeroshot	non_tsuboyama_functional_all	94050	41	2246	0.6666	0.0011	0.441	0.0203	-0.0494	0.2876	0.2824
+thermompnn_d_human_pg_zeroshot	non_tsuboyama_functional_human	94050	41	2246	0.6666	0.0011	0.441	0.0203	-0.0494	0.2876	0.2824
+thermompnn_d_human_pg_zeroshot	long_range_seq_ge15	66597	18	1451	0.6509	0.0006	0.4368	0.0186	-0.0408	0.3067	0.3041
+thermompnn_d_human_pg_zeroshot	contact_3d_lt8A	8591	9	97	0.6965	0.0028	0.4028	0.0087	0.0694	0.207	0.2323
+thermompnn_d_human_pg_zeroshot	allosteric_3d_ge8A	85459	32	2149	0.6493	0.0008	0.44	0.0215	-0.0676	0.2943	0.2863
+thermompnn_d_tsuboyama_heldout_test	all	17920	230	17	0.7159	0.0271	0.5243	0.001	0.3738	0.518	0.4813
+thermompnn_d_tsuboyama_heldout_test	long_range_seq_ge15	8629	87	13	0.8015	0.0444	0.5427	0.0017	0.3117	0.5177	0.4767
+thermompnn_d_tsuboyama_heldout_test	contact_3d_lt8A	14006	214	15	0.7165	0.0301	0.5269	0.0011	0.4008	0.5259	0.5181
+thermompnn_d_tsuboyama_heldout_test	allosteric_3d_ge8A	3914	16	2	0.5937	0.0097	0.4833	0.0007	0.2743	0.4499	0.2986
+thermompnn_d_tsuboyama_train_seen	all	109835	1365	168	0.7105	0.042	0.5091	0.0021	0.2991	0.7321	0.6208
+thermompnn_d_tsuboyama_train_seen	long_range_seq_ge15	48612	601	96	0.6915	0.0305	0.5029	0.0039	0.2857	0.714	0.603
+thermompnn_d_tsuboyama_train_seen	contact_3d_lt8A	84682	1210	145	0.7114	0.0613	0.4635	0.0016	0.3117	0.7302	0.6397
+thermompnn_d_tsuboyama_train_seen	allosteric_3d_ge8A	25153	155	23	0.6846	0.0189	0.8446	0.0183	0.2592	0.7434	0.5645
+thermompnn_d_tsuboyama_val_seen	all	9707	143	0	0.6416	0.043			0.3441	0.6455	0.6359
+thermompnn_d_tsuboyama_val_seen	long_range_seq_ge15	3570	22	0	0.838	0.0619			0.1724	0.7948	0.7388
+thermompnn_d_tsuboyama_val_seen	contact_3d_lt8A	8169	143	0	0.6606	0.0503			0.3969	0.6468	0.6417
+thermompnn_d_tsuboyama_val_seen	allosteric_3d_ge8A	1538	0	0					0.0649	0.6251	0.5693

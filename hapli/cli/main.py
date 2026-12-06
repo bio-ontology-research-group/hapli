@@ -345,6 +345,106 @@ def prioritize(
     )
 
 
+@app.command("assess-genome")
+def assess_genome(
+    sample: str = typer.Option(..., help="Sample identifier"),
+    hap1: Path = typer.Option(..., help="Haplotype 1 assembly FASTA (.fa or .fa.gz)"),
+    hap2: Path = typer.Option(..., help="Haplotype 2 assembly FASTA (.fa or .fa.gz)"),
+    reference: Path = typer.Option(..., help="Reference genome FASTA (indexed)"),
+    gff: Path = typer.Option(..., help="Reference GFF3 (.gff3 or .gff3.gz)"),
+    out_parquet: Path = typer.Option(..., "--out-parquet", help="Output Parquet path (1 file/sample)"),
+    allele_lmdb: Optional[Path] = typer.Option(
+        None, "--allele-lmdb", help="Optional deduplicated unique-allele LMDB store"
+    ),
+    reg_lmdb: Optional[Path] = typer.Option(
+        None, "--reg-lmdb", help="Optional 1-Mb regulatory DNA window LMDB store"
+    ),
+    tmp_dir: Optional[Path] = typer.Option(
+        None, "--tmp-dir", help="Node-local scratch/RAM-disk dir (e.g. /dev/shm/$SLURM_JOB_ID)"
+    ),
+    genes_file: Optional[Path] = typer.Option(
+        None, "--genes", help="Optional gene panel TSV/list (default: all protein-coding genes)"
+    ),
+    threads: int = typer.Option(8, "--threads", help="CPU threads for Liftoff & miniprot"),
+    no_miniprot: bool = typer.Option(False, "--no-miniprot", help="Disable miniprot relocation rescue"),
+    verbose: bool = False,
+):
+    """Whole-genome cohort unit assessment (zero per-gene file fan-out -> 1 Parquet/sample)."""
+    import json
+    from hapli.workflow.cohort import assess_genome_sample
+
+    setup_logging(verbose)
+    gene_filter: set[str] | None = None
+    if genes_file is not None:
+        gene_filter = {
+            line.split("\t")[0].strip()
+            for line in genes_file.read_text().splitlines()
+            if line.strip() and not line.startswith("#") and line.split("\t")[0].strip().lower() != "gene"
+        }
+    summary = assess_genome_sample(
+        sample=sample,
+        hap1_fasta=hap1,
+        hap2_fasta=hap2,
+        reference_fasta=reference,
+        reference_gff=gff,
+        out_parquet=out_parquet,
+        allele_lmdb=allele_lmdb,
+        reg_lmdb=reg_lmdb,
+        tmp_root=tmp_dir,
+        gene_filter=gene_filter,
+        threads=threads,
+        enable_miniprot_rescue=not no_miniprot,
+    )
+    typer.echo(json.dumps(summary, indent=2))
+
+
+@app.command("assess-graph")
+def assess_graph(
+    gfa: Path = typer.Option(..., help="Input GFA 1.0/1.1 pangenome graph"),
+    mode: str = typer.Option("mc", help="Graph topology mode: mc (Minigraph-Cactus) | pggb"),
+    reference: Path = typer.Option(..., help="Reference genome FASTA (indexed)"),
+    gff: Path = typer.Option(..., help="Reference GFF3 (.gff3 or .gff3.gz)"),
+    out_parquet: Path = typer.Option(..., "--out-parquet", help="Output Parquet path"),
+    ref_sample: str = typer.Option("GRCh38", help="Reference path prefix in GFA"),
+    genes_file: Optional[Path] = typer.Option(None, "--genes", help="Optional gene list file"),
+    verbose: bool = False,
+):
+    """Project whole-genome functional units across all haplotype paths in a pangenome GFA."""
+    import json
+    from hapli.core.storage import unit_copy_to_row, write_units_parquet
+    from hapli.substrate.pangenome_mc import parse_gfa_text, project_gene_on_mc_gfa
+    from hapli.substrate.pangenome_pggb import project_gene_on_pggb_gfa
+    from hapli.workflow.cohort import load_reference_coding_genes
+
+    setup_logging(verbose)
+    gene_filter: set[str] | None = None
+    if genes_file is not None:
+        gene_filter = {
+            line.split("\t")[0].strip()
+            for line in genes_file.read_text().splitlines()
+            if line.strip() and not line.startswith("#") and line.split("\t")[0].strip().lower() != "gene"
+        }
+    ref_genes = load_reference_coding_genes(reference, gff, gene_filter=gene_filter)
+    parsed = parse_gfa_text(gfa.read_text())
+    rows = []
+    for gname, (rmeta, exons) in ref_genes.items():
+        try:
+            if mode == "mc":
+                res = project_gene_on_mc_gfa(parsed, rmeta, exons, ref_sample=ref_sample)
+            elif mode == "pggb":
+                res = project_gene_on_pggb_gfa(parsed, rmeta, exons, ref_sample=ref_sample)
+            else:
+                typer.echo(f"Error: unknown mode {mode!r} (expected mc|pggb)", err=True)
+                raise typer.Exit(code=1)
+        except ValueError:
+            continue
+        for (sample, _hap), copies in res.items():
+            for uc in copies:
+                rows.append(unit_copy_to_row(sample, uc))
+    write_units_parquet(rows, out_parquet)
+    typer.echo(json.dumps({"mode": mode, "n_genes": len(ref_genes), "n_rows": len(rows), "out_parquet": str(out_parquet)}, indent=2))
+
+
 @app.command()
 def version():
     """Show version."""

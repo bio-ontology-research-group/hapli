@@ -73,6 +73,105 @@ except ImportError:                                  # pragma: no cover
 
 
 SCHEMA_VERSION = "2.0"
+UNIT_SCHEMA_VERSION = "3.0"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Whole-genome functional-unit inventory (Schema v3 — Option C & Option D)
+# ─────────────────────────────────────────────────────────────────────────────
+CopyType = Literal[
+    "native_intact",        # canonical syntenic locus, intact ORF
+    "relocated_intact",     # canonical locus disrupted/deleted, intact multi-exon copy elsewhere
+    "dispersed_dup",        # canonical locus intact + intact copy on another locus/chrom
+    "tandem_dup",           # canonical locus intact + tandem extra copy
+    "processed_retrocopy",  # intronless copy of a multi-exon parent gene
+    "partial_copy",         # truncated or exon-depleted copy
+    "broken_orf",           # frameshift/PTC without restoration
+    "deleted",              # absent genome-wide on this haplotype
+]
+
+SubstrateType = Literal[
+    "assembly",
+    "pangenome_mc",
+    "pangenome_pggb",
+    "vcf_consensus",
+]
+
+EpistasisClass = Literal["none", "additive", "cis_rescue", "cis_synergy"]
+
+
+class UnitCopy(BaseModel):  # type: ignore
+    """One physical copy of a functional gene unit discovered on a haplotype."""
+    if _HAS_PYDANTIC:
+        model_config = ConfigDict(extra="allow")
+
+    copy_id: str = ""
+    gene: str = ""
+    transcript: str = ""
+    haplotype: int = 0                              # 1 or 2
+    substrate: SubstrateType = "assembly"
+    copy_type: CopyType = "native_intact"
+    contig: Optional[str] = None
+    start: Optional[int] = None                     # 1-based inclusive
+    end: Optional[int] = None
+    strand: Optional[str] = None
+    is_canonical_locus: bool = True
+    relocation_chrom_changed: bool = False
+    exon_count_ref: int = 0
+    exon_count_obs: int = 0
+    intron_retention_ratio: float = 1.0
+    coverage: float = 1.0
+    sequence_identity: float = 1.0
+    orf_intact: bool = True
+    premature_stop_at: Optional[int] = None
+    frameshift_restored: bool = False
+    protein_length: int = 0
+    protein_sha256: str = ""
+    allele_path_sha256: Optional[str] = None        # graph path hash when substrate is pangenome_*
+    dna_1mb_key: Optional[str] = None               # key into reg_1mb_windows.lmdb
+    n_substitutions: int = 0
+    mutations_hgvs: list[str] = Field(default_factory=list) if _HAS_PYDANTIC else []
+    causing_svs: list["CausingSVRecord"] = Field(default_factory=list) if _HAS_PYDANTIC else []
+
+
+class StructuralEpistasisScore(BaseModel):  # type: ignore
+    """Multi-variant joint vs. additive sequence/3D-structural epistasis record."""
+    if _HAS_PYDANTIC:
+        model_config = ConfigDict(extra="allow")
+
+    transcript: str = ""
+    haplotype: int = 0
+    protein_sha256: str = ""
+    model_name: str = ""                            # esm2_masked / poet / thermompnn_d / prosst / esm_msr
+    n_variants: int = 0
+    s_additive: float = 0.0
+    s_joint: float = 0.0
+    residual: float = 0.0
+    ddg_a: Optional[float] = None
+    ddg_b: Optional[float] = None
+    ddg_ab: Optional[float] = None
+    dddg_epistasis: Optional[float] = None
+    min_cb_distance_angstrom: Optional[float] = None
+    max_seq_separation: Optional[int] = None
+    epistasis_class: EpistasisClass = "none"
+
+
+class RegulatoryIntegrityScore(BaseModel):  # type: ignore
+    """1-Mb cis-regulatory preservation score for relocated/SV-rearranged units."""
+    if _HAS_PYDANTIC:
+        model_config = ConfigDict(extra="allow")
+
+    gene: str = ""
+    haplotype: int = 0
+    copy_id: str = ""
+    model_name: str = ""                            # alphagenome / borzoi
+    dna_1mb_key: str = ""
+    expr_log2fc: float = 0.0
+    splice_max_delta: float = 0.0
+    contact_map_corr: Optional[float] = None
+    tad_boundary_broken: bool = False
+    regulatory_preserved: bool = True
+    regulatory_score: float = 1.0                   # normalized preservation in [0, 1]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -268,6 +367,13 @@ class DiploidReport(BaseModel):  # type: ignore
     max_score: Optional[float] = None
     # True iff both haplotypes independently called LoF/absent (compound-het LoF pattern)
     compound_het_lof: bool = False
+    # Schema v3 whole-genome functional-unit signals (additive, optional)
+    relocation_rescued: bool = False
+    copy_buffered: bool = False
+    position_effect_disrupted: bool = False
+    epistasis_class: EpistasisClass = "none"
+    trans_complementation_candidate: bool = False
+    haplinet_score: Optional[float] = None
     constraints: ConstraintPriors = Field(default_factory=ConstraintPriors) if _HAS_PYDANTIC else None  # type: ignore
 
 
@@ -289,6 +395,9 @@ class GeneEvidence(BaseModel):  # type: ignore
     missense_agg: list[MissenseAggregate] = Field(default_factory=list) if _HAS_PYDANTIC else []
     protein: list[ProteinDiff] = Field(default_factory=list) if _HAS_PYDANTIC else []
     epistasis: list[EpistasisResidual] = Field(default_factory=list) if _HAS_PYDANTIC else []
+    unit_inventory: list[UnitCopy] = Field(default_factory=list) if _HAS_PYDANTIC else []
+    structural_epistasis: list[StructuralEpistasisScore] = Field(default_factory=list) if _HAS_PYDANTIC else []
+    regulatory: list[RegulatoryIntegrityScore] = Field(default_factory=list) if _HAS_PYDANTIC else []
     diploid: DiploidReport = Field(default_factory=DiploidReport) if _HAS_PYDANTIC else None  # type: ignore
 
 

@@ -152,7 +152,11 @@ data/
   mave/                — downloaded MaveDB scoresets (gitignored)
 docs/
   walkthrough.md       — showboat-driven executable end-to-end walkthrough (regression-tested)
-tests/                 — pytest suite, currently 163 tests
+  walkthrough_ismb_reproducibility.md — showboat-verified whole-unit pathogenicity & paper reproducibility demo
+benchmarks/ismb/
+  README.md            — full reproducibility guide (local verification + Shaheen III & ORIX workflows)
+  results/             — compact empirical tables, Parquet outputs, and adversarial review verdicts
+tests/                 — pytest suite (279 passed)
 ```
 
 ## Status

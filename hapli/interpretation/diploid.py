@@ -38,10 +38,20 @@ from typing import Optional
 from ..core.schema import (
     ConstraintPriors,
     DiploidReport,
+    EpistasisClass,
     GeneEvidence,
     PresenceCall,
     ProteinDiff,
+    RegulatoryIntegrityScore,
+    StructuralEpistasisScore,
+    UnitCopy,
 )
+
+# Curated homomultimeric enzymes with established clinical in-trans intragenic
+# complementation (Regime 5, e.g. Turner et al. 1997 PNAS for ASL homotetramer).
+HOMOMULTIMER_COMPLEMENTATION_GENES: set[str] = {
+    "ASL", "ASS1", "PAH", "PCCB", "G6PD", "GALT", "CPS1", "OTC", "MMUT", "CBS",
+}
 
 
 LOF_THRESHOLD: float = 0.5
@@ -137,6 +147,108 @@ def is_lof(score: Optional[float], threshold: float = LOF_THRESHOLD) -> bool:
 # ─────────────────────────────────────────────────────────────────────────────
 # Assembly
 # ─────────────────────────────────────────────────────────────────────────────
+def score_unit_copy(
+    copy: UnitCopy,
+    epistasis_scores: list[StructuralEpistasisScore] | None = None,
+    regulatory_scores: list[RegulatoryIntegrityScore] | None = None,
+    *,
+    nterm_ptc_fraction: float = 0.10,
+) -> tuple[float, EpistasisClass, bool]:
+    """Compute effective functional preservation `F(c) = F_coding(c) * F_reg(c)` for one `UnitCopy`.
+
+    Returns `(effective_score ∈ [0, 1], epistasis_class, position_effect_disrupted)`.
+    """
+    if copy.copy_type == "deleted":
+        return 0.0, "none", False
+
+    # Intronless processed retrocopy does NOT rescue unless regulatory check proves active expression
+    reg_match = next(
+        (r for r in (regulatory_scores or []) if r.copy_id == copy.copy_id or (copy.dna_1mb_key and r.dna_1mb_key == copy.dna_1mb_key)),
+        None,
+    )
+    if copy.copy_type == "processed_retrocopy":
+        if reg_match is not None and reg_match.regulatory_preserved and reg_match.expr_log2fc >= -0.5:
+            f_reg = reg_match.regulatory_score
+        else:
+            return 0.0, "none", False
+    elif reg_match is not None:
+        f_reg = reg_match.regulatory_score
+    else:
+        f_reg = 1.0
+
+    position_effect_disrupted = bool(
+        reg_match is not None and not reg_match.regulatory_preserved and copy.orf_intact
+    )
+
+    # Coding integrity score
+    if copy.copy_type == "broken_orf" and not copy.frameshift_restored:
+        if copy.premature_stop_at is not None and copy.protein_length > 0:
+            frac = copy.premature_stop_at / max(copy.protein_length, copy.premature_stop_at)
+            f_coding = 0.0 if frac <= nterm_ptc_fraction else copy.sequence_identity * frac
+        else:
+            f_coding = 0.1
+    elif copy.copy_type == "partial_copy":
+        f_coding = min(copy.coverage, copy.sequence_identity) * 0.6
+    else:
+        f_coding = copy.sequence_identity
+
+    # Apply non-additive epistasis override when >=2 substitutions scored structurally/jointly
+    epi_cls: EpistasisClass = "none"
+    epi_matches = [
+        e for e in (epistasis_scores or [])
+        if e.haplotype == copy.haplotype and (not copy.protein_sha256 or e.protein_sha256 == copy.protein_sha256 or e.transcript == copy.transcript)
+    ]
+    if epi_matches:
+        # Prefer structural epistasis scorer (ThermoMPNN-D / ProSST / ESM-MSR) when present
+        best_epi = max(epi_matches, key=lambda e: (e.dddg_epistasis is not None, abs(e.residual)))
+        epi_cls = best_epi.epistasis_class
+        if epi_cls == "cis_rescue":
+            # Two individually pathogenic variants offset each other -> restore functional score
+            f_coding = max(f_coding, 0.85)
+        elif epi_cls == "cis_synergy":
+            # Two individually benign variants jointly abolish function -> drop below LoF threshold
+            f_coding = min(f_coding, 0.25)
+
+    eff = max(0.0, min(1.0, f_coding * f_reg))
+    return round(eff, 4), epi_cls, position_effect_disrupted
+
+
+def detect_trans_complementation(
+    gene: str,
+    hap1_copies: list[UnitCopy],
+    hap2_copies: list[UnitCopy],
+    *,
+    min_seq_separation: int = 30,
+) -> bool:
+    """Regime 5 check: flag candidate in-trans intragenic complementation in homomultimers.
+
+    True iff `gene` is a known complementing homomultimer AND both haplotypes
+    carry full-length intact-ORF missense alleles (no PTC/deletion) whose
+    mutated residues are non-overlapping and separated along the sequence/interface
+    (e.g., ASL D87G / Q286R, Turner et al. 1997).
+    """
+    if gene not in HOMOMULTIMER_COMPLEMENTATION_GENES:
+        return False
+    h1_miss = [c for c in hap1_copies if c.orf_intact and c.premature_stop_at is None and c.n_substitutions >= 1 and c.mutations_hgvs]
+    h2_miss = [c for c in hap2_copies if c.orf_intact and c.premature_stop_at is None and c.n_substitutions >= 1 and c.mutations_hgvs]
+    if not h1_miss or not h2_miss:
+        return False
+
+    def _positions(muts: list[str]) -> set[int]:
+        out: set[int] = set()
+        for m in muts:
+            digits = "".join(ch for ch in m if ch.isdigit())
+            if digits:
+                out.add(int(digits))
+        return out
+
+    p1 = _positions(h1_miss[0].mutations_hgvs)
+    p2 = _positions(h2_miss[0].mutations_hgvs)
+    if not p1 or not p2 or (p1 & p2):
+        return False
+    return min(abs(a - b) for a in p1 for b in p2) >= min_seq_separation
+
+
 def build_diploid_report(
     evidence: GeneEvidence,
     constraints: ConstraintPriors | None = None,
@@ -146,26 +258,70 @@ def build_diploid_report(
 ) -> DiploidReport:
     """Collapse the per-gene Evidence into a DiploidReport.
 
-    Does NOT commit to a single-number diploid call. Emits:
-      - hap1_score, hap2_score (may be None if the stage wasn't run)
-      - min_score, max_score (skipping Nones)
-      - compound_het_lof: True iff both haplotypes independently call LoF
-      - constraints: pLI / MisZ / o/e / ClinGen if provided
+    When `evidence.unit_inventory` is populated (Schema v3 / Option C), aggregates
+    across ALL physical copies genome-wide on each haplotype, resolving:
+      - Case 1: `relocation_rescued` (canonical deleted, intact relocated copy viable)
+      - Case 2/3: `epistasis_class` (`cis_rescue` / `cis_synergy`)
+      - Case 4: `compound_het_lof` (both haplotypes non-functional)
+      - Case 5: `trans_complementation_candidate` (homomultimer trans-missense rescue)
+      - Case 6: `copy_buffered` (canonical broken, tandem/dispersed copy intact)
+      - Case 7: `position_effect_disrupted` (coding-intact copy fails 1-Mb regulatory check)
 
-    Parameters
-    ----------
-    evidence     : the populated GeneEvidence bundle (post-Phase 2+).
-    constraints  : optional ConstraintPriors from the gnomAD + ClinGen lookup.
-    lof_threshold: score threshold for compound-het LoF detection.
+    When `evidence.unit_inventory` is empty, preserves exact Schema v2 behavior.
     """
     logger = logger or logging.getLogger(__name__)
 
-    diffs_by_hap: dict[int, list[ProteinDiff]] = {1: [], 2: []}
-    for d in evidence.protein:
-        diffs_by_hap.setdefault(d.haplotype, []).append(d)
+    relocation_rescued = False
+    copy_buffered = False
+    position_effect_disrupted = False
+    epistasis_class: EpistasisClass = "none"
+    trans_comp = False
 
-    hap1_score = score_haplotype(evidence.presence.get("hap1"), diffs_by_hap.get(1))
-    hap2_score = score_haplotype(evidence.presence.get("hap2"), diffs_by_hap.get(2))
+    if evidence.unit_inventory:
+        hap_scores: dict[int, float | None] = {1: None, 2: None}
+        copies_by_hap: dict[int, list[UnitCopy]] = {1: [], 2: []}
+        for uc in evidence.unit_inventory:
+            copies_by_hap.setdefault(uc.haplotype, []).append(uc)
+
+        for hap_idx in (1, 2):
+            h_copies = copies_by_hap.get(hap_idx, [])
+            if not h_copies:
+                continue
+            scored_copies: list[tuple[UnitCopy, float, EpistasisClass, bool]] = []
+            for uc in h_copies:
+                sc, ecls, pe_dis = score_unit_copy(
+                    uc, evidence.structural_epistasis, evidence.regulatory
+                )
+                scored_copies.append((uc, sc, ecls, pe_dis))
+                if pe_dis:
+                    position_effect_disrupted = True
+                if ecls in ("cis_rescue", "cis_synergy"):
+                    epistasis_class = ecls
+
+            best_uc, best_sc, _, _ = max(scored_copies, key=lambda x: x[1])
+            hap_scores[hap_idx] = best_sc
+
+            # Case 1 relocation rescue: canonical locus absent/broken, best copy is relocated_intact & viable!
+            canon_copies = [x for x in scored_copies if x[0].is_canonical_locus]
+            canon_lost = (not canon_copies) or all(x[1] <= lof_threshold for x in canon_copies)
+            if canon_lost and best_sc > lof_threshold:
+                if best_uc.copy_type == "relocated_intact":
+                    relocation_rescued = True
+                elif best_uc.copy_type in ("tandem_dup", "dispersed_dup"):
+                    copy_buffered = True
+
+        hap1_score = hap_scores[1]
+        hap2_score = hap_scores[2]
+        trans_comp = detect_trans_complementation(
+            evidence.gene, copies_by_hap.get(1, []), copies_by_hap.get(2, [])
+        )
+    else:
+        diffs_by_hap: dict[int, list[ProteinDiff]] = {1: [], 2: []}
+        for d in evidence.protein:
+            diffs_by_hap.setdefault(d.haplotype, []).append(d)
+
+        hap1_score = score_haplotype(evidence.presence.get("hap1"), diffs_by_hap.get(1))
+        hap2_score = score_haplotype(evidence.presence.get("hap2"), diffs_by_hap.get(2))
 
     known = [s for s in (hap1_score, hap2_score) if s is not None]
     min_score = min(known) if known else None
@@ -184,23 +340,31 @@ def build_diploid_report(
         min_score=min_score,
         max_score=max_score,
         compound_het_lof=compound_het,
+        relocation_rescued=relocation_rescued,
+        copy_buffered=copy_buffered,
+        position_effect_disrupted=position_effect_disrupted,
+        epistasis_class=epistasis_class,
+        trans_complementation_candidate=trans_comp,
         constraints=constraints or ConstraintPriors(),
     )
     logger.info(
-        "%s diploid: hap1=%s hap2=%s min=%s max=%s compound_het_lof=%s",
+        "%s diploid: hap1=%s hap2=%s compound_het=%s reloc_rescued=%s epi=%s",
         evidence.gene or "<gene>",
         f"{hap1_score:.3f}" if hap1_score is not None else "na",
         f"{hap2_score:.3f}" if hap2_score is not None else "na",
-        f"{min_score:.3f}" if min_score is not None else "na",
-        f"{max_score:.3f}" if max_score is not None else "na",
         compound_het,
+        relocation_rescued,
+        epistasis_class,
     )
     return report
 
 
 __all__ = [
+    "HOMOMULTIMER_COMPLEMENTATION_GENES",
     "LOF_THRESHOLD",
     "build_diploid_report",
+    "detect_trans_complementation",
     "is_lof",
     "score_haplotype",
+    "score_unit_copy",
 ]

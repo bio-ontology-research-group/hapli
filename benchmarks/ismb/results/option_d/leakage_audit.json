@@ -1,0 +1,249 @@
+{
+  "cutoff_local_seq_id": 0.3,
+  "n_test_reference_proteins": 25,
+  "n_train_val_kept": 89,
+  "n_train_val_excluded_ge30pct": 57,
+  "max_train_val_to_test_local_id_after_filter": 0.2985,
+  "excluded_domains": {
+    "1E6H.pdb": {
+      "max_local_id": 0.678,
+      "matched_test": "tsu::1TUC.pdb"
+    },
+    "1GL5.pdb": {
+      "max_local_id": 0.3621,
+      "matched_test": "afdb::P62993"
+    },
+    "1H8K.pdb": {
+      "max_local_id": 0.6786,
+      "matched_test": "tsu::1TUC.pdb"
+    },
+    "1H92.pdb": {
+      "max_local_id": 0.3509,
+      "matched_test": "afdb::P62993"
+    },
+    "1I6C.pdb": {
+      "max_local_id": 0.359,
+      "matched_test": "afdb::P46937"
+    },
+    "1K1V.pdb": {
+      "max_local_id": 0.3171,
+      "matched_test": "tsu::2KWH.pdb"
+    },
+    "1PWT.pdb": {
+      "max_local_id": 0.7368,
+      "matched_test": "tsu::1TUC.pdb"
+    },
+    "1QKX.pdb": {
+      "max_local_id": 0.7321,
+      "matched_test": "tsu::1TUC.pdb"
+    },
+    "1QLY.pdb": {
+      "max_local_id": 0.3448,
+      "matched_test": "afdb::P62993"
+    },
+    "1SRM.pdb": {
+      "max_local_id": 0.3818,
+      "matched_test": "afdb::P62993"
+    },
+    "1TUD.pdb": {
+      "max_local_id": 0.5167,
+      "matched_test": "tsu::2KXD.pdb"
+    },
+    "1UZC.pdb": {
+      "max_local_id": 0.3488,
+      "matched_test": "tsu::HHH_rd1_0244.pdb"
+    },
+    "1V1C.pdb": {
+      "max_local_id": 0.3,
+      "matched_test": "tsu::2K28.pdb"
+    },
+    "1W4F.pdb": {
+      "max_local_id": 0.3415,
+      "matched_test": "tsu::2BTH.pdb"
+    },
+    "1WR4.pdb": {
+      "max_local_id": 0.4167,
+      "matched_test": "afdb::P46937"
+    },
+    "1Y0M.pdb": {
+      "max_local_id": 0.3448,
+      "matched_test": "afdb::P62993"
+    },
+    "1YP5.pdb": {
+      "max_local_id": 0.3509,
+      "matched_test": "afdb::P62993"
+    },
+    "1ZLM.pdb": {
+      "max_local_id": 0.4464,
+      "matched_test": "afdb::P62993"
+    },
+    "2BTT.pdb": {
+      "max_local_id": 0.3279,
+      "matched_test": "afdb::P62993"
+    },
+    "2CDT.pdb": {
+      "max_local_id": 0.75,
+      "matched_test": "tsu::1TUC.pdb"
+    },
+    "2KCF.pdb": {
+      "max_local_id": 0.3889,
+      "matched_test": "afdb::P46937"
+    },
+    "2KGT.pdb": {
+      "max_local_id": 0.3651,
+      "matched_test": "afdb::P78352"
+    },
+    "2KVT.pdb": {
+      "max_local_id": 0.3077,
+      "matched_test": "afdb::P78352"
+    },
+    "2L09.pdb": {
+      "max_local_id": 0.3269,
+      "matched_test": "afdb::P05067"
+    },
+    "2L2P.pdb": {
+      "max_local_id": 0.3455,
+      "matched_test": "afdb::P78352"
+    },
+    "2LHR.pdb": {
+      "max_local_id": 0.3273,
+      "matched_test": "afdb::P05067"
+    },
+    "2LJ3.pdb": {
+      "max_local_id": 0.7119,
+      "matched_test": "tsu::1TUC.pdb"
+    },
+    "2LP5.pdb": {
+      "max_local_id": 0.3333,
+      "matched_test": "afdb::P78352"
+    },
+    "2M0C.pdb": {
+      "max_local_id": 0.3542,
+      "matched_test": "afdb::P05067"
+    },
+    "2M2L.pdb": {
+      "max_local_id": 0.38,
+      "matched_test": "tsu::2K28.pdb"
+    },
+    "2M8E.pdb": {
+      "max_local_id": 0.3158,
+      "matched_test": "tsu::6EWU.pdb"
+    },
+    "2M8I.pdb": {
+      "max_local_id": 0.3488,
+      "matched_test": "afdb::P46937"
+    },
+    "2M9E.pdb": {
+      "max_local_id": 0.375,
+      "matched_test": "afdb::P46937"
+    },
+    "2M9F.pdb": {
+      "max_local_id": 0.3636,
+      "matched_test": "afdb::P46937"
+    },
+    "2MW9.pdb": {
+      "max_local_id": 0.3243,
+      "matched_test": "tsu::2K1B.pdb"
+    },
+    "2MWA.pdb": {
+      "max_local_id": 0.3243,
+      "matched_test": "tsu::6EWU.pdb"
+    },
+    "2MXD.pdb": {
+      "max_local_id": 0.3019,
+      "matched_test": "afdb::P46937"
+    },
+    "2N88.pdb": {
+      "max_local_id": 0.4375,
+      "matched_test": "tsu::2K1B.pdb"
+    },
+    "2OP7.pdb": {
+      "max_local_id": 0.4615,
+      "matched_test": "afdb::P46937"
+    },
+    "2YSB.pdb": {
+      "max_local_id": 0.3256,
+      "matched_test": "tsu::2LQK.pdb"
+    },
+    "2YSF.pdb": {
+      "max_local_id": 0.4412,
+      "matched_test": "afdb::P46937"
+    },
+    "3I35.pdb": {
+      "max_local_id": 0.3509,
+      "matched_test": "afdb::P62993"
+    },
+    "4HCK.pdb": {
+      "max_local_id": 0.3559,
+      "matched_test": "afdb::P78352"
+    },
+    "5AHT.pdb": {
+      "max_local_id": 0.3488,
+      "matched_test": "afdb::P46937"
+    },
+    "5FW9.pdb": {
+      "max_local_id": 0.7143,
+      "matched_test": "tsu::1TUC.pdb"
+    },
+    "5KPH.pdb": {
+      "max_local_id": 0.3023,
+      "matched_test": "tsu::HHH_rd1_0244.pdb"
+    },
+    "5OAO.pdb": {
+      "max_local_id": 0.3333,
+      "matched_test": "afdb::P05067"
+    },
+    "5UP5.pdb": {
+      "max_local_id": 0.3077,
+      "matched_test": "tsu::1QKH.pdb"
+    },
+    "6IPY.pdb": {
+      "max_local_id": 0.339,
+      "matched_test": "afdb::P78352"
+    },
+    "6NMW.pdb": {
+      "max_local_id": 0.3898,
+      "matched_test": "afdb::P62993"
+    },
+    "6SCW.pdb": {
+      "max_local_id": 0.7119,
+      "matched_test": "tsu::1TUC.pdb"
+    },
+    "EHEE_rd2_0487.pdb": {
+      "max_local_id": 0.3,
+      "matched_test": "afdb::P62993"
+    },
+    "EHEE_rd2_1106.pdb": {
+      "max_local_id": 0.325,
+      "matched_test": "afdb::P05067"
+    },
+    "HEEH_KT_rd6_0280.pdb": {
+      "max_local_id": 0.3023,
+      "matched_test": "tsu::2K28.pdb"
+    },
+    "HHH_rd1_0493.pdb": {
+      "max_local_id": 0.3023,
+      "matched_test": "tsu::HHH_rd1_0244.pdb"
+    },
+    "HHH_rd1_0949.pdb": {
+      "max_local_id": 0.3721,
+      "matched_test": "tsu::HHH_rd1_0244.pdb"
+    },
+    "HHH_rd4_0395.pdb": {
+      "max_local_id": 0.3023,
+      "matched_test": "tsu::HHH_rd1_0244.pdb"
+    }
+  },
+  "human_loho_pairwise_local_ids": {
+    "afdb::P01116__vs__afdb::P05067": 0.1005,
+    "afdb::P01116__vs__afdb::P46937": 0.1534,
+    "afdb::P01116__vs__afdb::P62993": 0.0794,
+    "afdb::P01116__vs__afdb::P78352": 0.1587,
+    "afdb::P05067__vs__afdb::P46937": 0.1369,
+    "afdb::P05067__vs__afdb::P62993": 0.1475,
+    "afdb::P05067__vs__afdb::P78352": 0.0787,
+    "afdb::P46937__vs__afdb::P62993": 0.1429,
+    "afdb::P46937__vs__afdb::P78352": 0.1429,
+    "afdb::P62993__vs__afdb::P78352": 0.1382
+  }
+}

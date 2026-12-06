@@ -1,0 +1,8 @@
+model	stratum	n	n_rescue	n_synergy	rescue_auroc_residual	rescue_auprc_residual	synergy_auroc_residual	synergy_auprc_residual	spearman_residual_vs_e_exp	spearman_joint_vs_sab	spearman_add_vs_sab
+masked_esm2_t33_650M_UR50D	all	327907	854	4297	0.8066	0.0319	0.5823	0.0153	0.3437	0.2593	0.274
+masked_esm2_t33_650M_UR50D	human_only	95892	49	2365	0.6402	0.001	0.5357	0.027	0.2179	0.2709	0.2712
+masked_esm2_t33_650M_UR50D	non_tsuboyama_functional_all	189454	31	3759	0.5749	0.0003	0.4903	0.0199	-0.0068	0.1618	0.1625
+masked_esm2_t33_650M_UR50D	non_tsuboyama_functional_human	76554	30	2160	0.543	0.0005	0.4947	0.0293	0.0345	0.2622	0.26
+masked_esm2_t33_650M_UR50D	long_range_seq_ge15	182996	403	2661	0.7686	0.0169	0.5329	0.0155	0.2588	0.2328	0.2428
+masked_esm2_t33_650M_UR50D	contact_3d_lt8A	78559	646	225	0.7824	0.0754	0.6135	0.006	0.3367	0.1763	0.1637
+masked_esm2_t33_650M_UR50D	allosteric_3d_ge8A	104974	153	2286	0.5054	0.0078	0.5496	0.0239	0.268	0.1373	0.1483

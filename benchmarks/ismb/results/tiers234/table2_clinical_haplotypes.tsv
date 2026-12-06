@@ -1,0 +1,7 @@
+stratum	n	n_benign_or_rescue	n_pathogenic	auroc_single_variant	auroc_additive	auroc_joint	auroc_residual
+all_tier2	2894	2056	838	0.1022	0.1541	0.8763	0.9966
+same_codon_le2bp_gnomad	2513	2035	478	0.0105	0.0157	0.9937	1.0
+cross_codon_gt2bp_all	381	21	360	0.6543	0.6851	0.6702	0.324
+long_range_gt30bp_all	291	18	273	0.6309	0.6673	0.6477	0.3581
+curated_tp53_cftr_abca4_only	12	8	4	0.0	0.0	0.0	0.4062
+clinvar_haplotypes_only	390	13	377	0.7244	0.7689	0.7395	0.2924

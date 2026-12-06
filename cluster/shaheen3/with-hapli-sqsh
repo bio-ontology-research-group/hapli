@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# with-hapli-sqsh CMD [ARGS...]
+# Mounts hapli's single-inode SquashFS environment read-only at its build prefix
+# (/scratch/$USER/iops/hapli-ismb/env_mnt) inside a private user mount namespace
+# using squashfuse_ll (0 MB /dev/shm unpack, 0 Lustre inodes, intact conda RPATHs/shebangs).
+# Modeled directly on /project/k10018/sw/sqsh/with-sqsh.
+#
+# In a Slurm job script, put as the first executable line after #SBATCH:
+#   [ -n "${HAPLI_SQSH_MOUNTED:-}" ] || exec "${SRC}/cluster/shaheen3/with-hapli-sqsh" bash "$0" "$@"
+
+set -u
+[ $# -gt 0 ] || { echo "usage: with-hapli-sqsh CMD [ARGS...]" >&2; exit 2; }
+
+SQSH="${HAPLI_SQSH:-/scratch/${USER}/iops/hapli-ismb/containers/hapli_cpu.sqsh}"
+MNT="${HAPLI_ENV_MNT:-/scratch/${USER}/iops/hapli-ismb/env_mnt}"
+
+if [ "${HAPLI_SQSH_MOUNTED:-}" = "$(readlink /proc/self/ns/mnt)" ]; then
+    export PATH="${MNT}/bin:${PATH}"
+    exec "$@"
+fi
+
+[ -f "${SQSH}" ] || { echo "with-hapli-sqsh: missing image: ${SQSH}" >&2; exit 3; }
+mkdir -p "${MNT}"
+
+uid=$(id -u)
+gid=$(id -g)
+
+exec unshare --user --mount --map-root-user /bin/bash -c '
+  SQSH=$1; MNT=$2; uid=$3; gid=$4; shift 4
+  if ! squashfuse_ll -o ro "${SQSH}" "${MNT}"; then
+    echo "with-hapli-sqsh: squashfuse_ll failed for ${SQSH} -> ${MNT}" >&2
+    exit 4
+  fi
+  export HAPLI_SQSH_MOUNTED="$(readlink /proc/self/ns/mnt)"
+  export PATH="${MNT}/bin:${PATH}"
+  unshare --user --map-user="${uid}" --map-group="${gid}" -- "$@"
+  rc=$?
+  umount -l "${MNT}" 2>/dev/null || true
+  exit "${rc}"
+' with-hapli-sqsh "${SQSH}" "${MNT}" "${uid}" "${gid}" "$@"

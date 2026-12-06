@@ -165,6 +165,91 @@ class ESM2Scorer:
             out[k] = full[pos - 1, self._token_idx(alt)]
         return out
 
+    def _forward_log_probs_batch(self, seqs: Sequence[str], mask_positions_1based: Sequence[int | None] | None = None) -> list[np.ndarray]:
+        """Batched forward pass with optional per-sequence 1-based position masking and bf16 autocast."""
+        torch = self._torch
+        pairs = [(f"q{i}", s) for i, s in enumerate(seqs)]
+        _, _, toks = self._batch_converter(pairs)
+        if mask_positions_1based is not None:
+            mask_idx = self._alphabet.mask_idx
+            for i, pos in enumerate(mask_positions_1based):
+                if pos is not None:
+                    toks[i, pos] = mask_idx  # index 0 is BOS, so 1-based residue pos == token index pos!
+        toks = toks.to(self.device)
+        use_amp = str(self.device).startswith("cuda")
+        with torch.no_grad():
+            if use_amp:
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                    out = self._model(toks, repr_layers=[], return_contacts=False)
+            else:
+                out = self._model(toks, repr_layers=[], return_contacts=False)
+        logits = out["logits"].float()
+        log_softmax = torch.log_softmax(logits, dim=-1).detach().cpu().numpy()
+        return [log_softmax[i, 1 : 1 + len(s)] for i, s in enumerate(seqs)]
+
+    def forward_log_probs_at_masked_sites(
+        self,
+        seqs: Sequence[str],
+        mask_positions_1based: Sequence[int],
+    ) -> np.ndarray:
+        """Fast GPU-gathered masked log-probs: returns shape `(len(seqs), vocab_size)`
+        at each sequence's masked 1-based position ONLY (avoids copying full `(B, L, V)` to CPU).
+        """
+        if not seqs:
+            return np.zeros((0, 0), dtype=np.float32)
+        torch = self._torch
+        pairs = [(f"q{i}", s) for i, s in enumerate(seqs)]
+        _, _, toks = self._batch_converter(pairs)
+        mask_idx = self._alphabet.mask_idx
+        for i, pos in enumerate(mask_positions_1based):
+            toks[i, pos] = mask_idx  # token 0 is BOS, so 1-based residue == token index
+        toks = toks.to(self.device, non_blocking=True)
+        row_idx = torch.arange(len(seqs), device=self.device, dtype=torch.long)
+        pos_idx = torch.tensor(mask_positions_1based, device=self.device, dtype=torch.long)
+        use_amp = str(self.device).startswith("cuda")
+        with torch.inference_mode():
+            if use_amp:
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                    out = self._model(toks, repr_layers=[], return_contacts=False)
+            else:
+                out = self._model(toks, repr_layers=[], return_contacts=False)
+            site_logits = out["logits"][row_idx, pos_idx, :].float()
+            site_lp = torch.log_softmax(site_logits, dim=-1)
+        return site_lp.cpu().numpy()
+
+    def masked_log_odds_at_sites(
+        self,
+        context_seq: str,
+        positions_1based: Sequence[int],
+        ref_aas: Sequence[str],
+        alt_aas: Sequence[str],
+        *,
+        batch_size: int = 32,
+    ) -> np.ndarray:
+        """True masked-marginal log-odds: log p(alt_k | context_{!=pos_k}) - log p(ref_k | context_{!=pos_k}).
+
+        Fixes the unmasked self-reconstruction bias of `per_position_log_probs`:
+        each target site k is explicitly replaced with `<mask>` before running
+        the batched forward pass.
+        """
+        n = len(positions_1based)
+        if n == 0:
+            return np.zeros(0, dtype=np.float32)
+        out = np.zeros(n, dtype=np.float32)
+        for start in range(0, n, batch_size):
+            end = min(n, start + batch_size)
+            pos_chunk = list(positions_1based[start:end])
+            seqs_chunk = [context_seq] * len(pos_chunk)
+            lps = self._forward_log_probs_batch(seqs_chunk, mask_positions_1based=pos_chunk)
+            for j, lp_mat in enumerate(lps):
+                idx = start + j
+                p0 = positions_1based[idx] - 1
+                out[idx] = float(
+                    lp_mat[p0, self._token_idx(alt_aas[idx])]
+                    - lp_mat[p0, self._token_idx(ref_aas[idx])]
+                )
+        return out
+
     # ─────────────────────────────────────────────────────────────────────
     # Core forward pass — returns (L, V) log-softmax over the vocabulary for
     # the L residues of `seq` (BOS/EOS trimmed).

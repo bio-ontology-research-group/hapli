@@ -1,0 +1,1727 @@
+[
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_loho_cv_human",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.3913,
+      "rho_global_epistasis_null": 0.4361,
+      "delta_rho": -0.0171,
+      "p_bootstrap": 0.9668,
+      "assay_wins": 1,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.009
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.3913) does NOT significantly beat monotone-invariant additive ranking (rho=0.4361, median delta=-0.0171, p=0.9668)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_loho_cv_human",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": -0.3873,
+      "unmatched_rescue_auroc": 0.5246,
+      "unmatched_rescue_null_neg_s_add": 0.8257,
+      "matched_rescue_auroc": 0.3999,
+      "matched_rescue_null_neg_s_add": 0.5711,
+      "matched_synergy_auroc": 0.4797,
+      "matched_synergy_null_pos_s_add": 0.4689
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.5246) is confounded by corr(res, -s_add)=-0.3873 (null -s_add AUROC=0.8257). Under matched backgrounds, rescue AUROC=0.3999 (vs -s_add 0.5711) and synergy AUROC=0.4797."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_loho_cv_human",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0724,
+      "rho_far": -0.0161,
+      "rescue_auroc_near": 0.4362,
+      "rescue_auroc_far": 0.5545,
+      "rho_far_joint": 0.3445,
+      "rho_far_add": 0.3623
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.5545 (vs <8A=0.4362) and joint vs additive rho is 0.3445 vs 0.3623 (rho_far_e_exp=-0.0161); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_loho_cv_human",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rescue_auroc": 0.5246,
+      "rescue_p": 0.4229,
+      "synergy_auroc": 0.4731,
+      "synergy_p": 0.8806
+    },
+    "critique": "DISPROVED_PERMUTATION_NULL: Neither rescue (AUROC=0.5246, p=0.4229) nor synergy (AUROC=0.4731, p=0.8806) clears within-assay permutation null."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_loho_cv_human",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": -0.0386,
+      "top_assay": "RASK_HUMAN_Weng_2022_binding-DARPin_K55",
+      "loao_median_rho": -0.0909
+    },
+    "critique": "Stable across assays under LOAO (median rho=-0.039; without top 'RASK_HUMAN_Weng_2022_binding-DARPin_K55'=-0.091)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.2933,
+      "rho_global_epistasis_null": 0.3611,
+      "delta_rho": -0.1084,
+      "p_bootstrap": 0.9867,
+      "assay_wins": 1,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": -0.089
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.2933) does NOT significantly beat monotone-invariant additive ranking (rho=0.3611, median delta=-0.1084, p=0.9867)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": -0.1627,
+      "unmatched_rescue_auroc": 0.5713,
+      "unmatched_rescue_null_neg_s_add": 0.7962,
+      "matched_rescue_auroc": 0.4589,
+      "matched_rescue_null_neg_s_add": 0.5774,
+      "matched_synergy_auroc": 0.4673,
+      "matched_synergy_null_pos_s_add": 0.478
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.5713) is confounded by corr(res, -s_add)=-0.1627 (null -s_add AUROC=0.7962). Under matched backgrounds, rescue AUROC=0.4589 (vs -s_add 0.5774) and synergy AUROC=0.4673."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0944,
+      "rho_far": 0.1025,
+      "rescue_auroc_near": 0.5392,
+      "rescue_auroc_far": 0.5727,
+      "rho_far_joint": 0.2251,
+      "rho_far_add": 0.3088
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.5727 vs near=0.5392; rho_far=0.1025, rho_near=0.0944)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rescue_auroc": 0.5713,
+      "rescue_p": 0.0299,
+      "synergy_auroc": 0.4682,
+      "synergy_p": 0.99
+    },
+    "critique": "DISPROVED_PERMUTATION_NULL: Neither rescue (AUROC=0.5713, p=0.0299) nor synergy (AUROC=0.4682, p=0.99) clears within-assay permutation null."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0133,
+      "top_assay": "GRB2_HUMAN_Faure_2021",
+      "loao_median_rho": 0.0013
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.013; without top 'GRB2_HUMAN_Faure_2021'=0.001)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.6372,
+      "rho_global_epistasis_null": 0.6143,
+      "delta_rho": 0.0015,
+      "p_bootstrap": 0.3522,
+      "assay_wins": 11,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.2388
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.6372) does NOT significantly beat monotone-invariant additive ranking (rho=0.6143, median delta=+0.0015, p=0.3522)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "PASS",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": -0.1778,
+      "unmatched_rescue_auroc": 0.6668,
+      "unmatched_rescue_null_neg_s_add": 0.661,
+      "matched_rescue_auroc": 0.6555,
+      "matched_rescue_null_neg_s_add": 0.5208,
+      "matched_synergy_auroc": 0.6319,
+      "matched_synergy_null_pos_s_add": 0.2429
+    },
+    "critique": "Survives matched-background confound audit: matched rescue AUROC=0.6555 (lift +0.1347 over -s_add=0.5208), matched synergy AUROC=0.6319."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.2732,
+      "rho_far": 0.1242,
+      "rescue_auroc_near": 0.6952,
+      "rescue_auroc_far": 0.672,
+      "rho_far_joint": 0.2505,
+      "rho_far_add": 0.3872
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.672 vs near=0.6952; rho_far=0.1242, rho_near=0.2732)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.6668,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.5914,
+      "synergy_p": 0.2587
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.6668 (p=0.005), synergy AUROC=0.5914 (p=0.2587)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_hgbm_null_tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.2178,
+      "top_assay": "1W4H.pdb",
+      "loao_median_rho": 0.203
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.218; without top '1W4H.pdb'=0.203)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_loho_cv_human",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.4692,
+      "rho_global_epistasis_null": 0.5097,
+      "delta_rho": -0.047,
+      "p_bootstrap": 0.9867,
+      "assay_wins": 1,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": -0.0752
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.4692) does NOT significantly beat monotone-invariant additive ranking (rho=0.5097, median delta=-0.0470, p=0.9867)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_loho_cv_human",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": -0.3729,
+      "unmatched_rescue_auroc": 0.3343,
+      "unmatched_rescue_null_neg_s_add": 0.8719,
+      "matched_rescue_auroc": 0.3643,
+      "matched_rescue_null_neg_s_add": 0.5764,
+      "matched_synergy_auroc": 0.5024,
+      "matched_synergy_null_pos_s_add": 0.4691
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.3343) is confounded by corr(res, -s_add)=-0.3729 (null -s_add AUROC=0.8719). Under matched backgrounds, rescue AUROC=0.3643 (vs -s_add 0.5764) and synergy AUROC=0.5024."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_loho_cv_human",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": -0.0901,
+      "rho_far": -0.0593,
+      "rescue_auroc_near": 0.3302,
+      "rescue_auroc_far": 0.3461,
+      "rho_far_joint": 0.3947,
+      "rho_far_add": 0.4146
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.3461 (vs <8A=0.3302) and joint vs additive rho is 0.3947 vs 0.4146 (rho_far_e_exp=-0.0593); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_loho_cv_human",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rescue_auroc": 0.3343,
+      "rescue_p": 1.0,
+      "synergy_auroc": 0.4766,
+      "synergy_p": 0.9303
+    },
+    "critique": "DISPROVED_PERMUTATION_NULL: Neither rescue (AUROC=0.3343, p=1.0) nor synergy (AUROC=0.4766, p=0.9303) clears within-assay permutation null."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_loho_cv_human",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": -0.057,
+      "top_assay": "A4_HUMAN_Seuma_2022",
+      "loao_median_rho": -0.0778
+    },
+    "critique": "Stable across assays under LOAO (median rho=-0.057; without top 'A4_HUMAN_Seuma_2022'=-0.078)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.3209,
+      "rho_global_epistasis_null": 0.3558,
+      "delta_rho": -0.0764,
+      "p_bootstrap": 1.0,
+      "assay_wins": 0,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": -0.0662
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.3209) does NOT significantly beat monotone-invariant additive ranking (rho=0.3558, median delta=-0.0764, p=1.0)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": -0.2368,
+      "unmatched_rescue_auroc": 0.5029,
+      "unmatched_rescue_null_neg_s_add": 0.7609,
+      "matched_rescue_auroc": 0.3817,
+      "matched_rescue_null_neg_s_add": 0.5781,
+      "matched_synergy_auroc": 0.498,
+      "matched_synergy_null_pos_s_add": 0.4816
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.5029) is confounded by corr(res, -s_add)=-0.2368 (null -s_add AUROC=0.7609). Under matched backgrounds, rescue AUROC=0.3817 (vs -s_add 0.5781) and synergy AUROC=0.498."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": -0.0079,
+      "rho_far": -0.0618,
+      "rescue_auroc_near": 0.4126,
+      "rescue_auroc_far": 0.4915,
+      "rho_far_joint": 0.2643,
+      "rho_far_add": 0.2804
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.4915 (vs <8A=0.4126) and joint vs additive rho is 0.2643 vs 0.2804 (rho_far_e_exp=-0.0618); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rescue_auroc": 0.5029,
+      "rescue_p": 0.4179,
+      "synergy_auroc": 0.4967,
+      "synergy_p": 0.5274
+    },
+    "critique": "DISPROVED_PERMUTATION_NULL: Neither rescue (AUROC=0.5029, p=0.4179) nor synergy (AUROC=0.4967, p=0.5274) clears within-assay permutation null."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0303,
+      "top_assay": "DLG4_HUMAN_Faure_2021",
+      "loao_median_rho": 0.0269
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.030; without top 'DLG4_HUMAN_Faure_2021'=0.027)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.6506,
+      "rho_global_epistasis_null": 0.6287,
+      "delta_rho": 0.0291,
+      "p_bootstrap": 0.0565,
+      "assay_wins": 13,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.2127
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.6506) does NOT significantly beat monotone-invariant additive ranking (rho=0.6287, median delta=+0.0291, p=0.0565)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": -0.1735,
+      "unmatched_rescue_auroc": 0.6693,
+      "unmatched_rescue_null_neg_s_add": 0.728,
+      "matched_rescue_auroc": 0.6462,
+      "matched_rescue_null_neg_s_add": 0.6068,
+      "matched_synergy_auroc": 0.4964,
+      "matched_synergy_null_pos_s_add": 0.2476
+    },
+    "critique": "CAVEAT_MATCHED_BACKGROUND_WEAK: corr(res, -s_add)=-0.1735; matched-background rescue AUROC=0.6462 (null -s_add=0.6068, lift=+0.0394), matched-background synergy AUROC=0.4964 (null +s_add=0.2476)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.2401,
+      "rho_far": 0.2209,
+      "rescue_auroc_near": 0.6859,
+      "rescue_auroc_far": 0.7571,
+      "rho_far_joint": 0.2905,
+      "rho_far_add": 0.3679
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.7571 vs near=0.6859; rho_far=0.2209, rho_near=0.2401)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.6693,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.5351,
+      "synergy_p": 0.2388
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.6693 (p=0.005), synergy AUROC=0.5351 (p=0.2388)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "baseline_ridge_null_tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.2359,
+      "top_assay": "1TUC.pdb",
+      "loao_median_rho": 0.2343
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.236; without top '1TUC.pdb'=0.234)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.4279,
+      "rho_global_epistasis_null": 0.5167,
+      "delta_rho": -0.0581,
+      "p_bootstrap": 1.0,
+      "assay_wins": 0,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.0108
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.4279) does NOT significantly beat monotone-invariant additive ranking (rho=0.5167, median delta=-0.0581, p=1.0)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.2319,
+      "unmatched_rescue_auroc": 0.7308,
+      "unmatched_rescue_null_neg_s_add": 0.9345,
+      "matched_rescue_auroc": 0.4927,
+      "matched_rescue_null_neg_s_add": 0.6608,
+      "matched_synergy_auroc": 0.4504,
+      "matched_synergy_null_pos_s_add": 0.4309
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.7308) is confounded by corr(res, -s_add)=0.2319 (null -s_add AUROC=0.9345). Under matched backgrounds, rescue AUROC=0.4927 (vs -s_add 0.6608) and synergy AUROC=0.4504."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0852,
+      "rho_far": 0.0112,
+      "rescue_auroc_near": 0.5447,
+      "rescue_auroc_far": 0.7349,
+      "rho_far_joint": 0.4704,
+      "rho_far_add": 0.5376
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.7349 (vs <8A=0.5447) and joint vs additive rho is 0.4704 vs 0.5376 (rho_far_e_exp=0.0112); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.7308,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.4722,
+      "synergy_p": 1.0
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.7308 (p=0.005), synergy AUROC=0.4722 (p=1.0)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0809,
+      "top_assay": "GRB2_HUMAN_Faure_2021",
+      "loao_median_rho": 0.0353
+    },
+    "critique": "CAVEAT_SINGLE_ASSAY_DRIVEN: Removing top assay 'GRB2_HUMAN_Faure_2021' drops median rho from 0.081 to 0.035."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "PASS",
+    "metric_summary": {
+      "rho_joint": 0.6908,
+      "rho_global_epistasis_null": 0.5815,
+      "delta_rho": 0.0788,
+      "p_bootstrap": 0.0033,
+      "assay_wins": 19,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.3952
+    },
+    "critique": "Survives per-assay Otwinowski global-epistasis null (rho 0.5815 -> 0.6908, median delta=+0.0788, p=0.0033; post-isotonic residual rho=0.3952)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "PASS",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.1399,
+      "unmatched_rescue_auroc": 0.6772,
+      "unmatched_rescue_null_neg_s_add": 0.701,
+      "matched_rescue_auroc": 0.6434,
+      "matched_rescue_null_neg_s_add": 0.5599,
+      "matched_synergy_auroc": 0.6255,
+      "matched_synergy_null_pos_s_add": 0.4486
+    },
+    "critique": "Survives matched-background confound audit: matched rescue AUROC=0.6434 (lift +0.0835 over -s_add=0.5599), matched synergy AUROC=0.6255."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.2154,
+      "rho_far": 0.2364,
+      "rescue_auroc_near": 0.6709,
+      "rescue_auroc_far": 0.5842,
+      "rho_far_joint": 0.2893,
+      "rho_far_add": 0.2236
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.5842 vs near=0.6709; rho_far=0.2364, rho_near=0.2154)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.6772,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.5812,
+      "synergy_p": 0.01
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.6772 (p=0.005), synergy AUROC=0.5812 (p=0.01)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_full__tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.2511,
+      "top_assay": "1GYZ.pdb",
+      "loao_median_rho": 0.2469
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.251; without top '1GYZ.pdb'=0.247)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_loho_cv__human",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.5517,
+      "rho_global_epistasis_null": 0.5462,
+      "delta_rho": 0.0055,
+      "p_bootstrap": 0.0731,
+      "assay_wins": 4,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.0899
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.5517) does NOT significantly beat monotone-invariant additive ranking (rho=0.5462, median delta=+0.0055, p=0.0731)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_loho_cv__human",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.278,
+      "unmatched_rescue_auroc": 0.8392,
+      "unmatched_rescue_null_neg_s_add": 0.9414,
+      "matched_rescue_auroc": 0.6197,
+      "matched_rescue_null_neg_s_add": 0.6552,
+      "matched_synergy_auroc": 0.5279,
+      "matched_synergy_null_pos_s_add": 0.4289
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.8392) is confounded by corr(res, -s_add)=0.278 (null -s_add AUROC=0.9414). Under matched backgrounds, rescue AUROC=0.6197 (vs -s_add 0.6552) and synergy AUROC=0.5279."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_loho_cv__human",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0632,
+      "rho_far": -0.0124,
+      "rescue_auroc_near": 0.714,
+      "rescue_auroc_far": 0.8525,
+      "rho_far_joint": 0.5737,
+      "rho_far_add": 0.5603
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.8525 (vs <8A=0.714) and joint vs additive rho is 0.5737 vs 0.5603 (rho_far_e_exp=-0.0124); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_loho_cv__human",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.8392,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.543,
+      "synergy_p": 0.005
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.8392 (p=0.005), synergy AUROC=0.543 (p=0.005)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_loho_cv__human",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.1429,
+      "top_assay": "GRB2_HUMAN_Faure_2021",
+      "loao_median_rho": 0.1259
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.143; without top 'GRB2_HUMAN_Faure_2021'=0.126)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.4054,
+      "rho_global_epistasis_null": 0.461,
+      "delta_rho": -0.0512,
+      "p_bootstrap": 1.0,
+      "assay_wins": 0,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.0232
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.4054) does NOT significantly beat monotone-invariant additive ranking (rho=0.461, median delta=-0.0512, p=1.0)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.1488,
+      "unmatched_rescue_auroc": 0.7001,
+      "unmatched_rescue_null_neg_s_add": 0.9159,
+      "matched_rescue_auroc": 0.5188,
+      "matched_rescue_null_neg_s_add": 0.6619,
+      "matched_synergy_auroc": 0.4448,
+      "matched_synergy_null_pos_s_add": 0.4375
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.7001) is confounded by corr(res, -s_add)=0.1488 (null -s_add AUROC=0.9159). Under matched backgrounds, rescue AUROC=0.5188 (vs -s_add 0.6619) and synergy AUROC=0.4448."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0946,
+      "rho_far": 0.0241,
+      "rescue_auroc_near": 0.6341,
+      "rescue_auroc_far": 0.6783,
+      "rho_far_joint": 0.437,
+      "rho_far_add": 0.4917
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.6783 (vs <8A=0.6341) and joint vs additive rho is 0.437 vs 0.4917 (rho_far_e_exp=0.0241); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.7001,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.4579,
+      "synergy_p": 1.0
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.7001 (p=0.005), synergy AUROC=0.4579 (p=1.0)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0373,
+      "top_assay": "GRB2_HUMAN_Faure_2021",
+      "loao_median_rho": 0.0128
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.037; without top 'GRB2_HUMAN_Faure_2021'=0.013)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "PASS",
+    "metric_summary": {
+      "rho_joint": 0.7137,
+      "rho_global_epistasis_null": 0.6039,
+      "delta_rho": 0.0821,
+      "p_bootstrap": 0.0033,
+      "assay_wins": 18,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.3361
+    },
+    "critique": "Survives per-assay Otwinowski global-epistasis null (rho 0.6039 -> 0.7137, median delta=+0.0821, p=0.0033; post-isotonic residual rho=0.3361)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "PASS",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.1309,
+      "unmatched_rescue_auroc": 0.6995,
+      "unmatched_rescue_null_neg_s_add": 0.7151,
+      "matched_rescue_auroc": 0.6602,
+      "matched_rescue_null_neg_s_add": 0.5892,
+      "matched_synergy_auroc": 0.6206,
+      "matched_synergy_null_pos_s_add": 0.4164
+    },
+    "critique": "Survives matched-background confound audit: matched rescue AUROC=0.6602 (lift +0.0710 over -s_add=0.5892), matched synergy AUROC=0.6206."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.211,
+      "rho_far": 0.3575,
+      "rescue_auroc_near": 0.6939,
+      "rescue_auroc_far": 0.6132,
+      "rho_far_joint": 0.3207,
+      "rho_far_add": 0.2356
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.6132 vs near=0.6939; rho_far=0.3575, rho_near=0.211)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.6995,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.5937,
+      "synergy_p": 0.01
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.6995 (p=0.005), synergy AUROC=0.5937 (p=0.01)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_mit_permissive__tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.2162,
+      "top_assay": "2KXD.pdb",
+      "loao_median_rho": 0.1914
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.216; without top '2KXD.pdb'=0.191)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.3859,
+      "rho_global_epistasis_null": 0.4007,
+      "delta_rho": -0.0313,
+      "p_bootstrap": 1.0,
+      "assay_wins": 0,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.0079
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.3859) does NOT significantly beat monotone-invariant additive ranking (rho=0.4007, median delta=-0.0313, p=1.0)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.8168,
+      "unmatched_rescue_auroc": 0.8007,
+      "unmatched_rescue_null_neg_s_add": 0.8054,
+      "matched_rescue_auroc": 0.537,
+      "matched_rescue_null_neg_s_add": 0.5393,
+      "matched_synergy_auroc": 0.4663,
+      "matched_synergy_null_pos_s_add": 0.4296
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.8007) is confounded by corr(res, -s_add)=0.8168 (null -s_add AUROC=0.8054). Under matched backgrounds, rescue AUROC=0.537 (vs -s_add 0.5393) and synergy AUROC=0.4663."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.1543,
+      "rho_far": 0.1509,
+      "rescue_auroc_near": 0.755,
+      "rescue_auroc_far": 0.8036,
+      "rho_far_joint": 0.4104,
+      "rho_far_add": 0.458
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.8036 vs near=0.755; rho_far=0.1509, rho_near=0.1543)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.8007,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.5076,
+      "synergy_p": 0.01
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.8007 (p=0.005), synergy AUROC=0.5076 (p=0.01)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.1118,
+      "top_assay": "GRB2_HUMAN_Faure_2021",
+      "loao_median_rho": 0.0926
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.112; without top 'GRB2_HUMAN_Faure_2021'=0.093)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "PASS",
+    "metric_summary": {
+      "rho_joint": 0.3878,
+      "rho_global_epistasis_null": 0.3224,
+      "delta_rho": 0.0821,
+      "p_bootstrap": 0.0066,
+      "assay_wins": 16,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.1806
+    },
+    "critique": "Survives per-assay Otwinowski global-epistasis null (rho 0.3224 -> 0.3878, median delta=+0.0821, p=0.0066; post-isotonic residual rho=0.1806)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.7187,
+      "unmatched_rescue_auroc": 0.7663,
+      "unmatched_rescue_null_neg_s_add": 0.71,
+      "matched_rescue_auroc": 0.6983,
+      "matched_rescue_null_neg_s_add": 0.6175,
+      "matched_synergy_auroc": 0.4824,
+      "matched_synergy_null_pos_s_add": 0.456
+    },
+    "critique": "CAVEAT_MATCHED_BACKGROUND_WEAK: corr(res, -s_add)=0.7187; matched-background rescue AUROC=0.6983 (null -s_add=0.6175, lift=+0.0808), matched-background synergy AUROC=0.4824 (null +s_add=0.456)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.378,
+      "rho_far": 0.2633,
+      "rescue_auroc_near": 0.7696,
+      "rescue_auroc_far": 0.6585,
+      "rho_far_joint": 0.2193,
+      "rho_far_add": 0.1793
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.6585 vs near=0.7696; rho_far=0.2633, rho_near=0.378)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.7663,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.6299,
+      "synergy_p": 0.0299
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.7663 (p=0.005), synergy AUROC=0.6299 (p=0.0299)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "haplinet_v2_no_3d__tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.4212,
+      "top_assay": "2KXD.pdb",
+      "loao_median_rho": 0.4169
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.421; without top '2KXD.pdb'=0.417)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.4034,
+      "rho_global_epistasis_null": 0.4014,
+      "delta_rho": 0.0019,
+      "p_bootstrap": 0.0631,
+      "assay_wins": 5,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.056
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.4034) does NOT significantly beat monotone-invariant additive ranking (rho=0.4014, median delta=+0.0019, p=0.0631)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.3752,
+      "unmatched_rescue_auroc": 0.5801,
+      "unmatched_rescue_null_neg_s_add": 0.6035,
+      "matched_rescue_auroc": 0.4198,
+      "matched_rescue_null_neg_s_add": 0.3542,
+      "matched_synergy_auroc": 0.491,
+      "matched_synergy_null_pos_s_add": 0.4408
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.5801) is confounded by corr(res, -s_add)=0.3752 (null -s_add AUROC=0.6035). Under matched backgrounds, rescue AUROC=0.4198 (vs -s_add 0.3542) and synergy AUROC=0.491."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0663,
+      "rho_far": 0.0937,
+      "rescue_auroc_near": 0.606,
+      "rescue_auroc_far": 0.5461,
+      "rho_far_joint": 0.3541,
+      "rho_far_add": 0.3517
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.5461 (vs <8A=0.606) and joint vs additive rho is 0.3541 vs 0.3517 (rho_far_e_exp=0.0937); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rescue_auroc": 0.5801,
+      "rescue_p": 0.0299,
+      "synergy_auroc": 0.4965,
+      "synergy_p": 0.0746
+    },
+    "critique": "DISPROVED_PERMUTATION_NULL: Neither rescue (AUROC=0.5801, p=0.0299) nor synergy (AUROC=0.4965, p=0.0746) clears within-assay permutation null."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0266,
+      "top_assay": "DLG4_HUMAN_Faure_2021",
+      "loao_median_rho": 0.0242
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.027; without top 'DLG4_HUMAN_Faure_2021'=0.024)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.3009,
+      "rho_global_epistasis_null": 0.3185,
+      "delta_rho": -0.0077,
+      "p_bootstrap": 0.8605,
+      "assay_wins": 8,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.0647
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.3009) does NOT significantly beat monotone-invariant additive ranking (rho=0.3185, median delta=-0.0077, p=0.8605)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.5534,
+      "unmatched_rescue_auroc": 0.7094,
+      "unmatched_rescue_null_neg_s_add": 0.7629,
+      "matched_rescue_auroc": 0.6293,
+      "matched_rescue_null_neg_s_add": 0.7016,
+      "matched_synergy_auroc": 0.4783,
+      "matched_synergy_null_pos_s_add": 0.3044
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.7094) is confounded by corr(res, -s_add)=0.5534 (null -s_add AUROC=0.7629). Under matched backgrounds, rescue AUROC=0.6293 (vs -s_add 0.7016) and synergy AUROC=0.4783."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.3191,
+      "rho_far": 0.2362,
+      "rescue_auroc_near": 0.701,
+      "rescue_auroc_far": 0.717,
+      "rho_far_joint": 0.3018,
+      "rho_far_add": 0.3245
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.717 vs near=0.701; rho_far=0.2362, rho_near=0.3191)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.7094,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.606,
+      "synergy_p": 0.0249
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.7094 (p=0.005), synergy AUROC=0.606 (p=0.0249)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_masked_esm2__tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.313,
+      "top_assay": "6EWT.pdb",
+      "loao_median_rho": 0.3092
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.313; without top '6EWT.pdb'=0.309)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.542,
+      "rho_global_epistasis_null": 0.5349,
+      "delta_rho": 0.0031,
+      "p_bootstrap": 0.1296,
+      "assay_wins": 4,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.0616
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.542) does NOT significantly beat monotone-invariant additive ranking (rho=0.5349, median delta=+0.0031, p=0.1296)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.1424,
+      "unmatched_rescue_auroc": 0.6246,
+      "unmatched_rescue_null_neg_s_add": 0.9097,
+      "matched_rescue_auroc": 0.5088,
+      "matched_rescue_null_neg_s_add": 0.585,
+      "matched_synergy_auroc": 0.5072,
+      "matched_synergy_null_pos_s_add": 0.4246
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.6246) is confounded by corr(res, -s_add)=0.1424 (null -s_add AUROC=0.9097). Under matched backgrounds, rescue AUROC=0.5088 (vs -s_add 0.585) and synergy AUROC=0.5072."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0483,
+      "rho_far": -0.0209,
+      "rescue_auroc_near": 0.5084,
+      "rescue_auroc_far": 0.6386,
+      "rho_far_joint": 0.5624,
+      "rho_far_add": 0.5576
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.6386 (vs <8A=0.5084) and joint vs additive rho is 0.5624 vs 0.5576 (rho_far_e_exp=-0.0209); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.6246,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.5067,
+      "synergy_p": 0.2488
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.6246 (p=0.005), synergy AUROC=0.5067 (p=0.2488)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0227,
+      "top_assay": "DLG4_HUMAN_Faure_2021",
+      "loao_median_rho": 0.016
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.023; without top 'DLG4_HUMAN_Faure_2021'=0.016)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.2962,
+      "rho_global_epistasis_null": 0.3036,
+      "delta_rho": -0.0009,
+      "p_bootstrap": 0.5648,
+      "assay_wins": 10,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.044
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.2962) does NOT significantly beat monotone-invariant additive ranking (rho=0.3036, median delta=-0.0009, p=0.5648)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.272,
+      "unmatched_rescue_auroc": 0.6446,
+      "unmatched_rescue_null_neg_s_add": 0.6748,
+      "matched_rescue_auroc": 0.545,
+      "matched_rescue_null_neg_s_add": 0.5546,
+      "matched_synergy_auroc": 0.5428,
+      "matched_synergy_null_pos_s_add": 0.4859
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.6446) is confounded by corr(res, -s_add)=0.272 (null -s_add AUROC=0.6748). Under matched backgrounds, rescue AUROC=0.545 (vs -s_add 0.5546) and synergy AUROC=0.5428."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.3048,
+      "rho_far": 0.3426,
+      "rescue_auroc_near": 0.6117,
+      "rescue_auroc_far": 0.7414,
+      "rho_far_joint": 0.1477,
+      "rho_far_add": 0.18
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.7414 vs near=0.6117; rho_far=0.3426, rho_near=0.3048)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "PASS",
+    "metric_summary": {
+      "rescue_auroc": 0.6446,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.7004,
+      "synergy_p": 0.005
+    },
+    "critique": "Both rescue (AUROC=0.6446, p=0.005) and synergy (AUROC=0.7004, p=0.005) beat within-assay permutation null."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_plm_duo_unsupervised_ens__tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.3359,
+      "top_assay": "6EWT.pdb",
+      "loao_median_rho": 0.3237
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.336; without top '6EWT.pdb'=0.324)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rho_joint": 0.6186,
+      "rho_global_epistasis_null": 0.6175,
+      "delta_rho": 0.0008,
+      "p_bootstrap": 0.0133,
+      "assay_wins": 5,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.0425
+    },
+    "critique": "Statistically positive but modest gain over additive monotone null (rho 0.6175 -> 0.6186, median delta=+0.0008, p=0.0133, wins=5/6; median post-isotonic residual rho=0.0425)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.0676,
+      "unmatched_rescue_auroc": 0.5428,
+      "unmatched_rescue_null_neg_s_add": 0.9232,
+      "matched_rescue_auroc": 0.5002,
+      "matched_rescue_null_neg_s_add": 0.5059,
+      "matched_synergy_auroc": 0.4998,
+      "matched_synergy_null_pos_s_add": 0.4436
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.5428) is confounded by corr(res, -s_add)=0.0676 (null -s_add AUROC=0.9232). Under matched backgrounds, rescue AUROC=0.5002 (vs -s_add 0.5059) and synergy AUROC=0.4998."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0187,
+      "rho_far": -0.0168,
+      "rescue_auroc_near": 0.37,
+      "rescue_auroc_far": 0.589,
+      "rho_far_joint": 0.5567,
+      "rho_far_add": 0.5563
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.589 (vs <8A=0.37) and joint vs additive rho is 0.5567 vs 0.5563 (rho_far_e_exp=-0.0168); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rescue_auroc": 0.5428,
+      "rescue_p": 0.0846,
+      "synergy_auroc": 0.4982,
+      "synergy_p": 0.2488
+    },
+    "critique": "DISPROVED_PERMUTATION_NULL: Neither rescue (AUROC=0.5428, p=0.0846) nor synergy (AUROC=0.4982, p=0.2488) clears within-assay permutation null."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0111,
+      "top_assay": "RASK_HUMAN_Weng_2022_binding-DARPin_K55",
+      "loao_median_rho": 0.0068
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.011; without top 'RASK_HUMAN_Weng_2022_binding-DARPin_K55'=0.007)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.3133,
+      "rho_global_epistasis_null": 0.3233,
+      "delta_rho": 0.0005,
+      "p_bootstrap": 0.495,
+      "assay_wins": 10,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.0599
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.3133) does NOT significantly beat monotone-invariant additive ranking (rho=0.3233, median delta=+0.0005, p=0.495)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.279,
+      "unmatched_rescue_auroc": 0.5312,
+      "unmatched_rescue_null_neg_s_add": 0.5565,
+      "matched_rescue_auroc": 0.4696,
+      "matched_rescue_null_neg_s_add": 0.5247,
+      "matched_synergy_auroc": 0.6025,
+      "matched_synergy_null_pos_s_add": 0.3464
+    },
+    "critique": "CAVEAT_MATCHED_BACKGROUND_WEAK: corr(res, -s_add)=0.279; matched-background rescue AUROC=0.4696 (null -s_add=0.5247, lift=-0.0551), matched-background synergy AUROC=0.6025 (null +s_add=0.3464)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.289,
+      "rho_far": 0.176,
+      "rescue_auroc_near": 0.5035,
+      "rescue_auroc_far": 0.7805,
+      "rho_far_joint": 0.1451,
+      "rho_far_add": 0.1557
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.7805 vs near=0.5035; rho_far=0.176, rho_near=0.289)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.5312,
+      "rescue_p": 0.0249,
+      "synergy_auroc": 0.714,
+      "synergy_p": 0.005
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.5312 (p=0.0249), synergy AUROC=0.714 (p=0.005)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_prosst2048__tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.2631,
+      "top_assay": "6EWT.pdb",
+      "loao_median_rho": 0.243
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.263; without top '6EWT.pdb'=0.243)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.3681,
+      "rho_global_epistasis_null": 0.3987,
+      "delta_rho": -0.0465,
+      "p_bootstrap": 0.9003,
+      "assay_wins": 2,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.004
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.3681) does NOT significantly beat monotone-invariant additive ranking (rho=0.3987, median delta=-0.0465, p=0.9003)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.4422,
+      "unmatched_rescue_auroc": 0.6666,
+      "unmatched_rescue_null_neg_s_add": 0.7836,
+      "matched_rescue_auroc": 0.598,
+      "matched_rescue_null_neg_s_add": 0.582,
+      "matched_synergy_auroc": 0.4504,
+      "matched_synergy_null_pos_s_add": 0.4879
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.6666) is confounded by corr(res, -s_add)=0.4422 (null -s_add AUROC=0.7836). Under matched backgrounds, rescue AUROC=0.598 (vs -s_add 0.582) and synergy AUROC=0.4504."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.0694,
+      "rho_far": -0.0676,
+      "rescue_auroc_near": 0.6965,
+      "rescue_auroc_far": 0.6493,
+      "rho_far_joint": 0.2943,
+      "rho_far_add": 0.2863
+    },
+    "critique": "CAVEAT_CONTACT_ONLY: Beyond 8A, rescue AUROC collapses to 0.6493 (vs <8A=0.6965) and joint vs additive rho is 0.2943 vs 0.2863 (rho_far_e_exp=-0.0676); paper must NOT claim long-range 3D allosteric rescue."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.6666,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.441,
+      "synergy_p": 1.0
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.6666 (p=0.005), synergy AUROC=0.441 (p=1.0)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0405,
+      "top_assay": "GRB2_HUMAN_Faure_2021",
+      "loao_median_rho": 0.0126
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.041; without top 'GRB2_HUMAN_Faure_2021'=0.013)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "PASS",
+    "metric_summary": {
+      "rho_joint": 0.7083,
+      "rho_global_epistasis_null": 0.6535,
+      "delta_rho": 0.0285,
+      "p_bootstrap": 0.0033,
+      "assay_wins": 15,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.2317
+    },
+    "critique": "Survives per-assay Otwinowski global-epistasis null (rho 0.6535 -> 0.7083, median delta=+0.0285, p=0.0033; post-isotonic residual rho=0.2317)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.5446,
+      "unmatched_rescue_auroc": 0.7159,
+      "unmatched_rescue_null_neg_s_add": 0.6818,
+      "matched_rescue_auroc": 0.6341,
+      "matched_rescue_null_neg_s_add": 0.5585,
+      "matched_synergy_auroc": 0.412,
+      "matched_synergy_null_pos_s_add": 0.2181
+    },
+    "critique": "CAVEAT_MATCHED_BACKGROUND_WEAK: corr(res, -s_add)=0.5446; matched-background rescue AUROC=0.6341 (null -s_add=0.5585, lift=+0.0756), matched-background synergy AUROC=0.412 (null +s_add=0.2181)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.4008,
+      "rho_far": 0.2743,
+      "rescue_auroc_near": 0.7165,
+      "rescue_auroc_far": 0.5937,
+      "rho_far_joint": 0.4499,
+      "rho_far_add": 0.2986
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.5937 vs near=0.7165; rho_far=0.2743, rho_near=0.4008)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.7159,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.5243,
+      "synergy_p": 0.005
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.7159 (p=0.005), synergy AUROC=0.5243 (p=0.005)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_thermompnn_d__tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.3563,
+      "top_assay": "2K1B.pdb",
+      "loao_median_rho": 0.326
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.356; without top '2K1B.pdb'=0.326)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__human_zeroshot",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.5733,
+      "rho_global_epistasis_null": 0.5746,
+      "delta_rho": -0.0012,
+      "p_bootstrap": 0.6412,
+      "assay_wins": 3,
+      "n_assays_eval": 6,
+      "rho_residual_vs_post_isotonic_err": 0.022
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.5733) does NOT significantly beat monotone-invariant additive ranking (rho=0.5746, median delta=-0.0012, p=0.6412)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__human_zeroshot",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.2578,
+      "unmatched_rescue_auroc": 0.7149,
+      "unmatched_rescue_null_neg_s_add": 0.9332,
+      "matched_rescue_auroc": 0.561,
+      "matched_rescue_null_neg_s_add": 0.6373,
+      "matched_synergy_auroc": 0.4435,
+      "matched_synergy_null_pos_s_add": 0.4233
+    },
+    "critique": "DISPROVED_BACKGROUND_CONFOUND: Unmatched rescue AUROC (0.7149) is confounded by corr(res, -s_add)=0.2578 (null -s_add AUROC=0.9332). Under matched backgrounds, rescue AUROC=0.561 (vs -s_add 0.6373) and synergy AUROC=0.4435."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__human_zeroshot",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 8591,
+      "n_far_ge8A": 85459,
+      "rho_near": 0.1132,
+      "rho_far": 0.0747,
+      "rescue_auroc_near": 0.6059,
+      "rescue_auroc_far": 0.7303,
+      "rho_far_joint": 0.5611,
+      "rho_far_add": 0.5644
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.7303 vs near=0.6059; rho_far=0.0747, rho_near=0.1132)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__human_zeroshot",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "rescue_auroc": 0.7149,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.4527,
+      "synergy_p": 1.0
+    },
+    "critique": "Asymmetric epistasis failure: rescue AUROC=0.7149 (p=0.005), synergy AUROC=0.4527 (p=1.0)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__human_zeroshot",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 6,
+      "median_rho": 0.0414,
+      "top_assay": "GRB2_HUMAN_Faure_2021",
+      "loao_median_rho": 0.001
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.041; without top 'GRB2_HUMAN_Faure_2021'=0.001)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__tsuboyama_test",
+    "attack_name": "global_epistasis_monotone_null",
+    "verdict": "DISPROVED",
+    "metric_summary": {
+      "rho_joint": 0.4867,
+      "rho_global_epistasis_null": 0.4923,
+      "delta_rho": 0.0047,
+      "p_bootstrap": 0.3289,
+      "assay_wins": 11,
+      "n_assays_eval": 20,
+      "rho_residual_vs_post_isotonic_err": 0.0959
+    },
+    "critique": "DISPROVED_GLOBAL_EPISTASIS: Joint model (rho=0.4867) does NOT significantly beat monotone-invariant additive ranking (rho=0.4923, median delta=+0.0047, p=0.3289)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__tsuboyama_test",
+    "attack_name": "matched_background_s_add_confound",
+    "verdict": "CAVEAT",
+    "metric_summary": {
+      "spearman_res_vs_neg_s_add": 0.4487,
+      "unmatched_rescue_auroc": 0.6948,
+      "unmatched_rescue_null_neg_s_add": 0.7023,
+      "matched_rescue_auroc": 0.5709,
+      "matched_rescue_null_neg_s_add": 0.5634,
+      "matched_synergy_auroc": 0.5787,
+      "matched_synergy_null_pos_s_add": 0.4604
+    },
+    "critique": "CAVEAT_MATCHED_BACKGROUND_WEAK: corr(res, -s_add)=0.4487; matched-background rescue AUROC=0.5709 (null -s_add=0.5634, lift=+0.0075), matched-background synergy AUROC=0.5787 (null +s_add=0.4604)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__tsuboyama_test",
+    "attack_name": "allosteric_non_contact_collapse",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_near_lt8A": 14006,
+      "n_far_ge8A": 3914,
+      "rho_near": 0.3892,
+      "rho_far": 0.5581,
+      "rescue_auroc_near": 0.6652,
+      "rescue_auroc_far": 0.7984,
+      "rho_far_joint": 0.2136,
+      "rho_far_add": 0.2127
+    },
+    "critique": "Retains epistatic signal beyond 8A (rescue AUROC far=0.7984 vs near=0.6652; rho_far=0.5581, rho_near=0.3892)."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__tsuboyama_test",
+    "attack_name": "within_assay_permutation_null",
+    "verdict": "PASS",
+    "metric_summary": {
+      "rescue_auroc": 0.6948,
+      "rescue_p": 0.005,
+      "synergy_auroc": 0.761,
+      "synergy_p": 0.005
+    },
+    "critique": "Both rescue (AUROC=0.6948, p=0.005) and synergy (AUROC=0.761, p=0.005) beat within-assay permutation null."
+  },
+  {
+    "tier": "Tier1",
+    "subject": "optC_trio_unsupervised_ens__tsuboyama_test",
+    "attack_name": "leave_one_assay_out_fragility",
+    "verdict": "PASS",
+    "metric_summary": {
+      "n_assays": 20,
+      "median_rho": 0.4191,
+      "top_assay": "1TUC.pdb",
+      "loao_median_rho": 0.4011
+    },
+    "critique": "Stable across assays under LOAO (median rho=0.419; without top '1TUC.pdb'=0.401)."
+  }
+]
